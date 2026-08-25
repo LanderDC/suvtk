@@ -3,6 +3,7 @@
 
 #Tests
 tests/test_data
+tests/workflow_outputs/
 
 # VScode
 .vscode
