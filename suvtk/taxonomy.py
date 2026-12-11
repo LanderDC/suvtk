@@ -192,12 +192,12 @@ def taxonomy(fasta_file, database, output_path, seqid, threads, memlimit):
             click.echo(f"No taxonomy for {row['query']}")
             last_known = "unclassified viruses"
         elif row["rank"] == "species":  # Fix issue when species contains sp.
-            last_known = row["lineage"].split(";")[-2].replace("g_", "")
+            last_known = row["lineage"].split(";")[-2].replace("g_", "").replace("-_", "")
             last_known += " sp."
         elif (
             row["rank"] == "genus" and row["pident"] < seqid  # TODO check best cutoff
         ):  # if genus rank and sequence identity is lower than 70% (seqid) get family assignment
-            last_known = row["lineage"].split(";")[-2].replace("f_", "")
+            last_known = row["lineage"].split(";")[-2].replace("f_", "").replace("-_", "")
             last_known += " sp."
         else:
             last_known = row["name"].strip()
