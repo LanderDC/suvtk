@@ -1,0 +1,8 @@
+MIUVIG_parameter	value
+source_uvig	viral fraction RNA metagenome (RNA virome)
+assembly_software	metaSPAdes;3.15.5;default
+vir_ident_software	geNomad;1.11.0;default
+size_frac	0.22-0.80 um
+virus_enrich_appr	filtration + RNAse
+nucl_acid_ext	mock extraction protocol
+wga_amp_appr	none

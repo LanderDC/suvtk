@@ -419,7 +419,15 @@ def write_feature_entries(file, group):
     "--phage",
     required=False,
     is_flag=True,
-    help="Input sequences are phage genomes (use pyrodigal-gv for ORF prediction).",
+    help="Use pyrodigal-gv for phage ORF prediction instead of the default pyrodigal-rv.",
+)
+@click.option(
+    "--rna-virus",
+    "--rnavirus",
+    "rna_virus",
+    required=False,
+    is_flag=True,
+    help="Force pyrodigal-rv with its bundled metagenomic models, including for inputs >=20 kbp.",
 )
 @click.option(
     "--taxonomy",
@@ -450,6 +458,7 @@ def features(
     # transl_table,
     coding_complete,
     phage,
+    rna_virus,
     taxonomy,
     separate_files,
     threads,
@@ -461,6 +470,9 @@ def features(
     aligns the predicted protein sequences against a specified database with proteins and their function, and generates
     feature tables for submission to GenBank.
     """
+
+    if phage and rna_virus:
+        raise click.UsageError("--phage and --rna-virus cannot be used together.")
 
     if os.path.exists(output_path):
         click.echo(
@@ -475,42 +487,24 @@ def features(
         click.echo(f"Error: no sequences found in '{fasta_file}'. Exiting.")
         sys.exit(1)
 
-    # Ensure training set has at least 20,000 bases by duplicating sequences if needed.
-    # total_bases = sum(len(rec.seq) for rec in records)
-    # training_records = records[:]  # make a shallow copy for training-only duplication
+    total_bases = sum(len(record.seq) for record in records)
+    use_meta = total_bases < 20_000 or rna_virus
 
-    # if total_bases < 20000:
-    #    click.echo(
-    #        f"Warning: total sequence length across {len(records)} record(s) is {total_bases} bases (<20000). "
-    #        "Sequences will be duplicated for training only so the ORF finder has enough data."
-    #    )
-    #    # Duplicate the entire set of original records until we exceed 20,000 bases
-    #    while sum(len(rec.seq) for rec in training_records) < 20000:
-    #        training_records.extend(records)
-    #    new_total = sum(len(rec.seq) for rec in training_records)
-    #    click.echo(
-    #        f"Training set length after duplication: {new_total} bases ({len(training_records)} records)."
-    #    )
+    if total_bases < 20_000:
+        click.echo(
+            f"Input contains {total_bases} bases (<20,000); using bundled "
+            "metagenomic models instead of training a single-mode model."
+        )
 
-    # Train ORF finder using the possibly-duplicated training_records.
     if phage:
-        orf_finder1 = pyrodigal_gv.ViralGeneFinder(closed=True)
+        orf_finder1 = pyrodigal_gv.ViralGeneFinder(meta=use_meta, closed=True)
     else:
-        orf_finder1 = pyrodigal_rv.ViralGeneFinder(closed=True)
+        orf_finder1 = pyrodigal_rv.ViralGeneFinder(meta=use_meta, closed=True)
 
-    # training_info = orf_finder.train(
-    #    *(bytes(seq.seq) for seq in training_records), translation_table=transl_table
-    # )
-
-    # Initialize ORF finders
-    # orf_finder1 = pyrodigal_gv.ViralGeneFinder(
-    #    meta=False, viral_only=True, closed=True, training_info=training_info
-    # )
-
-    # Not possible for now because pyrodigal does not support 'closed=[True, False]' yet
-    # orf_finder2 = pyrodigal_gv.ViralGeneFinder(
-    #    meta=False, viral_only=True, closed=[True, False], training_info=training_info
-    # )
+    if not use_meta:
+        orf_finder1.train(
+            *(bytes(record.seq) for record in records), translation_table=1
+        )
 
     # Load taxonomy database
     # TODO: check taxonomy and expected translation table from pyrodigal
@@ -582,8 +576,12 @@ def features(
     ]
     df = pd.DataFrame(results, columns=columns)
 
-    feat_pred = "pyrodigal-gv"
-    feat_pred_version = f"{pyrodigal_gv.__version__}"
+    if phage:
+        feat_pred = "pyrodigal-gv"
+        feat_pred_version = f"{pyrodigal_gv.__version__}"
+    else:
+        feat_pred = "pyrodigal-rv"
+        feat_pred_version = f"{pyrodigal_rv.__version__}"
 
     df["seqid"] = df["seqid"].str.strip()
     df["type"] = "CDS"

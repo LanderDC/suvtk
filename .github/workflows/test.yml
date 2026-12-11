@@ -18,6 +18,7 @@ permissions:
 
 jobs:
   test:
+    if: github.repository == 'LanderDC/suvtk'
     runs-on: ubuntu-latest
     strategy:
       matrix:

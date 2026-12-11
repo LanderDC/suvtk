@@ -1,7 +1,7 @@
 # features
 ---
 ## Overview
-This command creates an <a href="https://www.ncbi.nlm.nih.gov/WebSub/html/help/feature-table.html" target="_blank">NCBI feature table</a> by predicting open reading frames (ORFs) from an input FASTA file with <a href="https://github.com/LanderDC/pyrodigal-rv" target="_blank">`pyrodigal-rv`</a>. If you want to annotate phage sequences, you can specify this with the `--phage` option which will use <a href="https://github.com/althonos/pyrodigal-gv" target="_blank">`pyrodigal-gv`</a> for ORF prediction. However, it is recommended to do feature annotation of your phages with <a href="https://github.com/gbouras13/pharokka" target="_blank">`pharokka`</a> and <a href="https://github.com/gbouras13/phold" target="_blank">`phold`</a>.
+This command creates an <a href="https://www.ncbi.nlm.nih.gov/WebSub/html/help/feature-table.html" target="_blank">NCBI feature table</a> by predicting open reading frames (ORFs) from an input FASTA file. By default it uses <a href="https://github.com/LanderDC/pyrodigal-rv" target="_blank">`pyrodigal-rv`</a>. Inputs totaling less than 20 kbp use its bundled metagenomic models; longer inputs train a single-mode model. Use `--rna-virus` to force the bundled `pyrodigal-rv` models for a longer input, or `--phage` to select <a href="https://github.com/althonos/pyrodigal-gv" target="_blank">`pyrodigal-gv`</a> instead. `--phage` and `--rna-virus` cannot be combined. For phage feature annotation, consider <a href="https://github.com/gbouras13/pharokka" target="_blank">`pharokka`</a> and <a href="https://github.com/gbouras13/phold" target="_blank">`phold`</a>.
 
 Subsequently, the ORFs get annotated by aligning the protein translations to the <a href="https://bfvd.steineggerlab.workers.dev/" target="_blank">Big Fantastic Virus Database</a> with `mmseqs2` and selecting the protein name of the top hit.
 
@@ -53,7 +53,8 @@ Additionally, if a taxonomy file is provided, `suvtk features` will reorient the
 - **-g, -\\\-translation-table**: Translation table (default: 1). Valid codes: 1–6, 9–16, 21–31.
 --->
 - **-\\\-coding-complete**: Flag to keep only genomes with >50% coding capacity.
-- **-\\\-phage**: Input sequences are phage genomes (use `pyrodigal-gv` for ORF prediction).
+- **-\\\-phage**: Use `pyrodigal-gv` for phage ORF prediction instead of the default `pyrodigal-rv`.
+- **-\\\-rna-virus, -\\\-rnavirus**: Force `pyrodigal-rv` with its bundled metagenomic models, including for inputs totaling at least 20 kbp.
 - **-\\\-taxonomy**: Taxonomy file for adjusting sequence orientation (particularly for ssRNA(-) viruses).
 - **-\\\-separate-files**: Flag to save feature tables into separate files rather than one combined file.
 - **-t, -\\\-threads**: Number of threads to use (default: auto).

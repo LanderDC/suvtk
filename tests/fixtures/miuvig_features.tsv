@@ -1,0 +1,4 @@
+MIUVIG_parameter	value
+feat_pred	pyrodigal-rv;0.1.0;meta mode
+ref_db	BFVD;fixture;local test database
+sim_search_meth	MMseqs2;fixture;-s 7.5
