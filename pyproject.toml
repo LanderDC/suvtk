@@ -21,8 +21,6 @@ dependencies = [
     "rich-click>=1.9.4",
     "scipy>=1.13.1",
     "taxopy>=0.14.0",
-    "cli-test-helpers>=4.2.0,<5",
-    "pytest>=9.1.1,<10",
 ]
 
 [build-system]
@@ -53,7 +51,7 @@ test = ["pytest", "cli-test-helpers"]
 
 [tool.pixi.workspace]
 channels = ["conda-forge", "bioconda"]
-platforms = ["linux-64", "osx-64"]
+platforms = ["linux-64", "osx-64", "osx-arm64"]
 
 [tool.pixi.pypi-dependencies]
 suvtk = { path = ".", editable = true }
