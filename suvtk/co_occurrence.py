@@ -282,7 +282,7 @@ def co_occurrence(input, output, segments, lengths, prevalence, correlation, str
         result_df.columns = ["Contig1", "Contig2", "Correlation"]
         result_df = result_df[result_df["Contig1"] != result_df["Contig2"]]
 
-        result_df.sort_values(by="Contig1", inplace=True)
+        result_df = result_df.sort_values(by="Contig1")
         result_df.to_csv(output + "_related_contigs.tsv", sep="\t", index=False)
 
     click.echo("Finished.")

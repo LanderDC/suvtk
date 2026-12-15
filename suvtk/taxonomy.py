@@ -144,7 +144,7 @@ def taxonomy(fasta_file, database, output_path, seqid, threads, memlimit):
     shutil.rmtree("tmp")
 
     taxonomy = pd.read_csv(f"{taxresult_path}_lca.tsv", sep="\t", header=None)
-    taxonomy.rename(
+    taxonomy = taxonomy.rename(
         {
             0: "query",
             1: "taxid",
@@ -156,12 +156,11 @@ def taxonomy(fasta_file, database, output_path, seqid, threads, memlimit):
             7: "support",
             8: "lineage",
         },
-        axis=1,
-        inplace=True,
+        axis=1
     )
 
     tophit = pd.read_csv(f"{taxresult_path}_tophit_aln", sep="\t", header=None)
-    tophit.rename(
+    tophit = tophit.rename(
         {
             0: "query",
             1: "target",
@@ -176,8 +175,7 @@ def taxonomy(fasta_file, database, output_path, seqid, threads, memlimit):
             10: "evalue",
             11: "bits",
         },
-        axis=1,
-        inplace=True,
+        axis=1
     )
 
     # Select top hits

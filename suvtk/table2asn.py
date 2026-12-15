@@ -137,11 +137,10 @@ def process_comments(src_file, comments_file):
                 ] = isolate_count
 
     # Rename the duplicate StructuredCommentPrefix column if needed
-    comments_df.rename(
+    comments_df = comments_df.rename(
         columns={
             "StructuredCommentPrefix.1": "StructuredCommentPrefix",
-        },
-        inplace=True,
+        }
     )
     comments_df.to_csv(comments_file, sep="\t", index=False)
     click.echo("Comments file updated and saved.")
