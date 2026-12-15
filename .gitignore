@@ -227,6 +227,7 @@ pyrightconfig.json
 
 
 # pixi environments
-.pixi
+.pixi/*
 *.egg-info
 pixi.lock
+!.pixi/config.toml
