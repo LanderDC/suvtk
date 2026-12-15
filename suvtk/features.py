@@ -409,25 +409,17 @@ def write_feature_entries(file, group):
 #    metavar="",
 #    help="Translation table to use. Only genetic codes from https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi are allowed (1-6, 9-16, 21-31).",
 # )
-@click.option(
-    "--coding-complete",
-    required=False,
-    is_flag=True,
-    help="Do not predict incomplete genes (no stop codon) and only keep genomes that are 'coding complete' (>50% coding capacity). [This can not be turned off for now]",  # TODO: check on pyrodigal to implement fixed start codon
-)
+#@click.option(
+#    "--coding-complete",
+#    required=False,
+#    is_flag=True,
+#    help="Do not predict incomplete genes (no stop codon) and only keep genomes that are 'coding complete' (>50% coding capacity). [This can not be turned off for now]",  # TODO: check on pyrodigal to implement fixed start codon
+#)
 @click.option(
     "--phage",
     required=False,
     is_flag=True,
     help="Use pyrodigal-gv for phage ORF prediction instead of the default pyrodigal-rv.",
-)
-@click.option(
-    "--rna-virus",
-    "--rnavirus",
-    "rna_virus",
-    required=False,
-    is_flag=True,
-    help="Force pyrodigal-rv with its bundled metagenomic models, including for inputs >=20 kbp.",
 )
 @click.option(
     "--taxonomy",
@@ -456,9 +448,8 @@ def features(
     output_path,
     database,
     # transl_table,
-    coding_complete,
+    # coding_complete,
     phage,
-    rna_virus,
     taxonomy,
     separate_files,
     threads,
@@ -470,9 +461,6 @@ def features(
     aligns the predicted protein sequences against a specified database with proteins and their function, and generates
     feature tables for submission to GenBank.
     """
-
-    if phage and rna_virus:
-        raise click.UsageError("--phage and --rna-virus cannot be used together.")
 
     if os.path.exists(output_path):
         click.echo(
@@ -487,24 +475,42 @@ def features(
         click.echo(f"Error: no sequences found in '{fasta_file}'. Exiting.")
         sys.exit(1)
 
-    total_bases = sum(len(record.seq) for record in records)
-    use_meta = total_bases < 20_000 or rna_virus
+    # Ensure training set has at least 20,000 bases by duplicating sequences if needed.
+    # total_bases = sum(len(rec.seq) for rec in records)
+    # training_records = records[:]  # make a shallow copy for training-only duplication
 
-    if total_bases < 20_000:
-        click.echo(
-            f"Input contains {total_bases} bases (<20,000); using bundled "
-            "metagenomic models instead of training a single-mode model."
-        )
+    # if total_bases < 20000:
+    #    click.echo(
+    #        f"Warning: total sequence length across {len(records)} record(s) is {total_bases} bases (<20000). "
+    #        "Sequences will be duplicated for training only so the ORF finder has enough data."
+    #    )
+    #    # Duplicate the entire set of original records until we exceed 20,000 bases
+    #    while sum(len(rec.seq) for rec in training_records) < 20000:
+    #        training_records.extend(records)
+    #    new_total = sum(len(rec.seq) for rec in training_records)
+    #    click.echo(
+    #        f"Training set length after duplication: {new_total} bases ({len(training_records)} records)."
+    #    )
 
+    # Train ORF finder using the possibly-duplicated training_records.
     if phage:
-        orf_finder1 = pyrodigal_gv.ViralGeneFinder(meta=use_meta, closed=True)
+        orf_finder1 = pyrodigal_gv.ViralGeneFinder(meta=True, closed=True)
     else:
-        orf_finder1 = pyrodigal_rv.ViralGeneFinder(meta=use_meta, closed=True)
+        orf_finder1 = pyrodigal_rv.ViralGeneFinder(meta=True, closed=True)
 
-    if not use_meta:
-        orf_finder1.train(
-            *(bytes(record.seq) for record in records), translation_table=1
-        )
+    # training_info = orf_finder.train(
+    #    *(bytes(seq.seq) for seq in training_records), translation_table=transl_table
+    # )
+
+    # Initialize ORF finders
+    # orf_finder1 = pyrodigal_gv.ViralGeneFinder(
+    #    meta=False, viral_only=True, closed=True, training_info=training_info
+    # )
+
+    # Not possible for now because pyrodigal does not support 'closed=[True, False]' yet
+    # orf_finder2 = pyrodigal_gv.ViralGeneFinder(
+    #    meta=False, viral_only=True, closed=[True, False], training_info=training_info
+    # )
 
     # Load taxonomy database
     # TODO: check taxonomy and expected translation table from pyrodigal
@@ -630,7 +636,7 @@ def features(
         sep="\t",
         header=None,
     )
-    m8.rename(
+    m8 = m8.rename(
         {
             0: "query",
             1: "target",
@@ -645,8 +651,7 @@ def features(
             10: "evalue",
             11: "bits",
         },
-        axis=1,
-        inplace=True,
+        axis=1
     )
 
     m8 = m8[m8["evalue"] < 1e-3]
@@ -671,7 +676,7 @@ def features(
         os.path.join(database, "bfvd_metadata.tsv"), sep="\t", header=None
     )
 
-    meta_df.rename(
+    meta_df = meta_df.rename(
         {
             0: "Uniref_entry",
             1: "model",
@@ -680,8 +685,7 @@ def features(
             4: "pTM",
             5: "splitted",
         },
-        axis=1,
-        inplace=True,
+        axis=1
     )
 
     meta_df["model"] = meta_df["model"].str.replace(".pdb", "")
