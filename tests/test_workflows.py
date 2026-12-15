@@ -155,7 +155,6 @@ def test_features_workflow_with_fake_mmseqs(monkeypatch):
                 str(output),
                 "--taxonomy",
                 str(FIXTURES / "taxonomy.tsv"),
-                "--rna-virus",
                 "--threads",
                 "1",
             ],
