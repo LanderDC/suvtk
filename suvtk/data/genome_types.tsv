@@ -1,14 +1,15 @@
 taxon	pred_genome_type
 Adnaviria	dsDNA
 Duplodnaviria	dsDNA
+Efunaviria	ssDNA
 Ribozyviria	ssRNA(-)
 Singelaviria	dsDNA
-Monodnaviria	DNA
+Volvereviria	ssDNA
+Floreoviria	DNA
+Pleomoviria	DNA
 Riboviria	uncharacterized
 Varidnaviria	DNA
 Bamfordvirae	dsDNA
-Loebvirae	ssDNA
-Sangervirae	ssDNA
 Abadenavirae	DNA
 Orthornavirae	RNA
 Pararnavirae	uncharacterized
@@ -20,10 +21,10 @@ Calorviricota	dsDNA
 Commensaviricota	ssDNA
 Cressdnaviricota	ssDNA
 Duplornaviricota	dsRNA
-Kitrinoviricota	ssRNA(+)
 Lenarviricota	ssRNA(+)
 Artverviricota	uncharacterized
 Cossaviricota	DNA
+Kitrinoviricota	RNA
 Negarnaviricota	RNA
 Pisuviricota	RNA
 Produgelaviricota	DNA
@@ -32,7 +33,10 @@ Haploviricotina	ssRNA(-)
 Polyploviricotina	RNA
 Ainoaviricetes	ssDNA
 Belvinaviricetes	dsDNA
+Duplopiviricetes	dsRNA
+Flasuviricetes	ssRNA(+)
 Insthoviricetes	ssRNA(-)
+Magsaviricetes	ssRNA(+)
 Mouviricetes	ssDNA
 Naldaviricetes	dsDNA
 Orpoviricetes	ssRNA
@@ -40,34 +44,39 @@ Papovaviricetes	dsDNA
 Pisoniviricetes	ssRNA(+)
 Quintoviricetes	ssDNA
 Stelpaviricetes	ssRNA(+)
+Tolucaviricetes	ssRNA(+)
+Alsuviricetes	RNA
 Bunyaviricetes	RNA
-Duplopiviricetes	RNA
 Huolimaviricetes	DNA
+Mycopleornaviricetes	RNA
 Revtraviricetes	uncharacterized
 Blubervirales	dsDNA
 Hareavirales	ssRNA(-)
+Martellivirales	ssRNA(+)
 Tombendovirales	ssRNA(+)
+Tymovirales	ssRNA(+)
 Yadokarivirales	ssRNA(+)
-Durnavirales	RNA
 Elliovirales	RNA
 Haloruvirales	DNA
+Hepelivirales	RNA
 Ortervirales	uncharacterized
+Xenadelphovirales	RNA
 Alphasatellitidae	ssDNA
-Amalgaviridae	dsRNA
+Alphatetraviridae	ssRNA(+)
 Ampullaviridae	dsDNA
 Avsunviroidae	ssRNA
 Bartogtaviriformidae	dsDNA
+Basaltiviridae	dsDNA
 Belpaoviridae	ssRNA
+Benyviridae	ssRNA(+)
 Bicaudaviridae	dsDNA
 Birnaviridae	dsRNA
 Brachygtaviriformidae	dsDNA
 Caulimoviridae	dsDNA
 Clavaviridae	dsDNA
 Cruliviridae	ssRNA(-)
-Curvulaviridae	dsRNA
 Eurekaviridae	dsDNA
 Fimoviridae	ssRNA(-)
-Fusariviridae	ssRNA(+)
 Fuselloviridae	dsDNA
 Globuloviridae	dsDNA
 Guttaviridae	dsDNA
@@ -75,16 +84,17 @@ Hadakaviridae	ssRNA(+)
 Halspiviridae	dsDNA
 Hantaviridae	ssRNA(-)
 Huangdiviridae	dsDNA
-Hypoviridae	ssRNA(+)
 Itzamnaviridae	dsDNA
+Lomiviridae	dsDNA
+Matonaviridae	ssRNA(+)
 Metaviridae	ssRNA
-Nipumfusiviridae	DNA
+Mycoalphaviridae	ssRNA(+)
+Nanopleoviridae	dsDNA
+Nipumfusiviridae	dsDNA
 Obscuriviridae	ssDNA
 Ovaliviridae	dsDNA
-Partitiviridae	dsRNA
 Peribunyaviridae	ssRNA(-)
 Permutotetraviridae	ssRNA(+)
-Picobirnaviridae	dsRNA
 Plasmaviridae	dsDNA
 Polydnaviriformidae	dsDNA
 Polymycoviridae	dsRNA
@@ -93,27 +103,34 @@ Pospiviroidae	ssRNA
 Pseudoviridae	ssRNA
 Retroviridae	ssRNA
 Rhodogtaviriformidae	dsDNA
-Soropartitiviridae	dsRNA
 Spiraviridae	ssDNA
 Thaspiviridae	dsDNA
 Tolecusatellitidae	ssDNA
 Tonesaviridae	ssRNA(+)
 Tospoviridae	ssRNA(-)
 Tulasviridae	ssRNA(-)
+Xigoviridae	dsDNA
+Yamazakiviridae	dsDNA
+Hepeviridae	RNA
 Phasmaviridae	RNA
 Pleolipoviridae	DNA
+Parahepevirinae	ssRNA(+)
+Orthohepevirinae	RNA
+Avihepevirus	ssRNA(+)
 Betapleolipovirus	dsDNA
+Chirohepevirus	ssRNA(+)
 Cicadellivirus	ssRNA(-)
 Dinodnavirus	dsDNA
 Feravirus	ssRNA(-)
 Gammapleolipovirus	dsDNA
 Hymovirus	ssRNA(-)
-Rhizidiovirus	dsDNA
+Rocahepevirus	ssRNA(+)
 Sawastrivirus	ssRNA(-)
-Wuhivirus	ssRNA(-)
 Alphapleolipovirus	DNA
 Jonvirus	RNA
 Orthophasmavirus	RNA
+Paslahepevirus	RNA
+Wuhivirus	RNA
 Alphapleolipovirus finnoniense	ssDNA
 Alphapleolipovirus huluense	ssDNA
 Alphapleolipovirus italiense	dsDNA
@@ -132,6 +149,7 @@ Orthophasmavirus fushunense	ssRNA(-)
 Orthophasmavirus gandaense	ssRNA(-)
 Orthophasmavirus hubeiense	ssRNA(-)
 Orthophasmavirus kigluaikense	ssRNA(-)
+Orthophasmavirus lycotinea	ssRNA
 Orthophasmavirus miglotalis	ssRNA(-)
 Orthophasmavirus niuklukense	ssRNA(-)
 Orthophasmavirus obscurae	ssRNA
@@ -139,5 +157,12 @@ Orthophasmavirus odonatus	ssRNA(-)
 Orthophasmavirus philoctetis	ssRNA(-)
 Orthophasmavirus sogatellae	ssRNA(-)
 Orthophasmavirus stecellulae	ssRNA
+Orthophasmavirus vitinea	ssRNA
+Orthophasmavirus vrasenense	ssRNA
 Orthophasmavirus wuchangense	ssRNA(-)
 Orthophasmavirus wuhanense	ssRNA(-)
+Paslahepevirus alci	ssRNA(+)
+Paslahepevirus balayani	ssRNA(+)
+Paslahepevirus crocidurae	ssRNA(-)
+Wuhivirus inferensa	ssRNA
+Wuhivirus insecti	ssRNA(-)
