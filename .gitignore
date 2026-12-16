@@ -3,6 +3,7 @@
 
 #Tests
 tests/test_data
+tests/workflow_outputs/
 
 # VScode
 .vscode
@@ -226,6 +227,7 @@ pyrightconfig.json
 
 
 # pixi environments
-.pixi
+.pixi/*
 *.egg-info
 pixi.lock
+!.pixi/config.toml

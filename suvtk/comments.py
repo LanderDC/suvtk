@@ -251,13 +251,12 @@ def comments(taxonomy, features, miuvig, assembly, checkv, output):
         checkv_df = checkv_df[
             ["contig_id", "miuvig_quality", "completeness", "provirus"]
         ]
-        checkv_df.rename(
+        checkv_df = checkv_df.rename(
             columns={
                 "contig_id": "contig",
                 "miuvig_quality": "assembly_qual",
                 "completeness": "compl_score",
-            },
-            inplace=True,
+            }
         )
         checkv_df["detec_type"] = checkv_df["provirus"].map(
             lambda x: (
@@ -312,12 +311,11 @@ def comments(taxonomy, features, miuvig, assembly, checkv, output):
     desired_existing = [col for col in desired_order if col in taxonomy_df.columns]
     remaining_cols = [col for col in taxonomy_df.columns if col not in desired_existing]
     taxonomy_df = taxonomy_df[desired_existing + remaining_cols]
-    taxonomy_df.rename(
+    taxonomy_df = taxonomy_df.rename(
         columns={
             "contig": "Sequence_ID",
             "StructuredCommentPrefixM": "StructuredCommentPrefix",
-        },
-        inplace=True,
+        }
     )
 
     # Ensure the output directory exists, but only if a directory is specified

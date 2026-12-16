@@ -108,7 +108,7 @@ def unpack_tar(archive: str, output_dir: str = None):
     "-o",
     type=click.Path(),
     default=None,
-    help="Directory to extract the archive into (defaults to archive name)",
+    help="Directory to download and extract the archive into (defaults to current directory)",
 )
 def download_database(output_dir):
     """
@@ -128,8 +128,15 @@ def download_database(output_dir):
 
     filename = tar_info["key"]
 
-    download_file(download_url, filename)
-    unpack_tar(filename, output_dir)
+    # Keep the archive next to its extracted contents instead of the cwd.
+    if output_dir:
+        os.makedirs(output_dir, exist_ok=True)
+        archive_path = os.path.join(output_dir, filename)
+    else:
+        archive_path = filename
+
+    download_file(download_url, archive_path)
+    unpack_tar(archive_path, output_dir)
 
 
 if __name__ == "__main__":

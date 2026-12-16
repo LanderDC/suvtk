@@ -409,17 +409,17 @@ def write_feature_entries(file, group):
 #    metavar="",
 #    help="Translation table to use. Only genetic codes from https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi are allowed (1-6, 9-16, 21-31).",
 # )
-@click.option(
-    "--coding-complete",
-    required=False,
-    is_flag=True,
-    help="Do not predict incomplete genes (no stop codon) and only keep genomes that are 'coding complete' (>50% coding capacity). [This can not be turned off for now]",  # TODO: check on pyrodigal to implement fixed start codon
-)
+#@click.option(
+#    "--coding-complete",
+#    required=False,
+#    is_flag=True,
+#    help="Do not predict incomplete genes (no stop codon) and only keep genomes that are 'coding complete' (>50% coding capacity). [This can not be turned off for now]",  # TODO: check on pyrodigal to implement fixed start codon
+#)
 @click.option(
     "--phage",
     required=False,
     is_flag=True,
-    help="Input sequences are phage genomes (use pyrodigal-gv for ORF prediction).",
+    help="Use pyrodigal-gv for phage ORF prediction instead of the default pyrodigal-rv.",
 )
 @click.option(
     "--taxonomy",
@@ -448,7 +448,7 @@ def features(
     output_path,
     database,
     # transl_table,
-    coding_complete,
+    # coding_complete,
     phage,
     taxonomy,
     separate_files,
@@ -494,9 +494,9 @@ def features(
 
     # Train ORF finder using the possibly-duplicated training_records.
     if phage:
-        orf_finder1 = pyrodigal_gv.ViralGeneFinder(closed=True)
+        orf_finder1 = pyrodigal_gv.ViralGeneFinder(meta=True, closed=True)
     else:
-        orf_finder1 = pyrodigal_rv.ViralGeneFinder(closed=True)
+        orf_finder1 = pyrodigal_rv.ViralGeneFinder(meta=True, closed=True)
 
     # training_info = orf_finder.train(
     #    *(bytes(seq.seq) for seq in training_records), translation_table=transl_table
@@ -582,8 +582,12 @@ def features(
     ]
     df = pd.DataFrame(results, columns=columns)
 
-    feat_pred = "pyrodigal-gv"
-    feat_pred_version = f"{pyrodigal_gv.__version__}"
+    if phage:
+        feat_pred = "pyrodigal-gv"
+        feat_pred_version = f"{pyrodigal_gv.__version__}"
+    else:
+        feat_pred = "pyrodigal-rv"
+        feat_pred_version = f"{pyrodigal_rv.__version__}"
 
     df["seqid"] = df["seqid"].str.strip()
     df["type"] = "CDS"
@@ -632,7 +636,7 @@ def features(
         sep="\t",
         header=None,
     )
-    m8.rename(
+    m8 = m8.rename(
         {
             0: "query",
             1: "target",
@@ -647,8 +651,7 @@ def features(
             10: "evalue",
             11: "bits",
         },
-        axis=1,
-        inplace=True,
+        axis=1
     )
 
     m8 = m8[m8["evalue"] < 1e-3]
@@ -673,7 +676,7 @@ def features(
         os.path.join(database, "bfvd_metadata.tsv"), sep="\t", header=None
     )
 
-    meta_df.rename(
+    meta_df = meta_df.rename(
         {
             0: "Uniref_entry",
             1: "model",
@@ -682,8 +685,7 @@ def features(
             4: "pTM",
             5: "splitted",
         },
-        axis=1,
-        inplace=True,
+        axis=1
     )
 
     meta_df["model"] = meta_df["model"].str.replace(".pdb", "")

@@ -11,6 +11,7 @@ on:
 
 jobs:
   build:
+    if: github.repository == 'LanderDC/suvtk'
     runs-on: ubuntu-latest
     permissions:
       contents: write
