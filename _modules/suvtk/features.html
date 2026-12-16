@@ -6,12 +6,13 @@
         <link rel="prefetch" href="../../_static/logo_light.svg" as="image">
         <link rel="prefetch" href="../../_static/logo_dark.svg" as="image">
 
-    <!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
-        <title>suvtk.features - suvtk 0.1.6.post3</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=acfd86a5" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=580074bf" />
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>suvtk.features - suvtk 0.2.0</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -164,7 +165,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">suvtk 0.1.6.post3</div></a>
+      <a href="../../index.html"><div class="brand">suvtk 0.2.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -253,7 +254,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for suvtk.features</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">features.py</span>
 <span class="sd">===========</span>
 
@@ -277,23 +278,23 @@
 
 <span class="sd">features(fasta_file, output_path, database, transl_table, coding_complete, taxonomy, separate_files, threads)</span>
 <span class="sd">    Main command to create feature tables for sequences.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="c1"># TODO: add count for sequences without ORF prediction</span>
 <span class="c1"># TODO: mmseqs log to file for clarity</span>
-<span class="kn">import</span> <span class="nn">os</span>
-<span class="kn">import</span> <span class="nn">shutil</span>
-<span class="kn">import</span> <span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 
-<span class="kn">import</span> <span class="nn">Bio.SeqIO</span>
-<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
-<span class="kn">import</span> <span class="nn">pyrodigal_gv</span>
-<span class="kn">import</span> <span class="nn">pyrodigal_rv</span>
-<span class="kn">import</span> <span class="nn">rich_click</span> <span class="k">as</span> <span class="nn">click</span>
-<span class="kn">import</span> <span class="nn">taxopy</span>
-<span class="kn">from</span> <span class="nn">Bio.SeqIO</span> <span class="kn">import</span> <span class="n">write</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">Bio.SeqIO</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyrodigal_gv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyrodigal_rv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">rich_click</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">click</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">taxopy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">Bio.SeqIO</span><span class="w"> </span><span class="kn">import</span> <span class="n">write</span>
 
-<span class="kn">from</span> <span class="nn">suvtk</span> <span class="kn">import</span> <span class="n">utils</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">suvtk</span><span class="w"> </span><span class="kn">import</span> <span class="n">utils</span>
 
 <span class="c1"># Define the valid genetic codes based on NCBI</span>
 <span class="n">VALID_GENETIC_CODES</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">17</span><span class="p">))</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">21</span><span class="p">,</span> <span class="mi">32</span><span class="p">))</span>
@@ -301,8 +302,8 @@
 
 <div class="viewcode-block" id="validate_translation_table">
 <a class="viewcode-back" href="../../source/suvtk.html#suvtk.features.validate_translation_table">[docs]</a>
-<span class="k">def</span> <span class="nf">validate_translation_table</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">param</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_translation_table</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">param</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Validate that the given translation table is one of the valid genetic codes.</span>
 
 <span class="sd">    Parameters</span>
@@ -323,10 +324,10 @@
 <span class="sd">    ------</span>
 <span class="sd">    click.BadParameter</span>
 <span class="sd">        If the given translation table is not valid.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">VALID_GENETIC_CODES</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">click</span><span class="o">.</span><span class="n">BadParameter</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Invalid translation table. Must be one of </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">VALID_GENETIC_CODES</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="sa">f</span><span class="s2">"Invalid translation table. Must be one of </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">VALID_GENETIC_CODES</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
         <span class="p">)</span>
     <span class="k">return</span> <span class="n">value</span></div>
 
@@ -334,8 +335,8 @@
 
 <div class="viewcode-block" id="calculate_coding_capacity">
 <a class="viewcode-back" href="../../source/suvtk.html#suvtk.features.calculate_coding_capacity">[docs]</a>
-<span class="k">def</span> <span class="nf">calculate_coding_capacity</span><span class="p">(</span><span class="n">genes</span><span class="p">,</span> <span class="n">seq_length</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_coding_capacity</span><span class="p">(</span><span class="n">genes</span><span class="p">,</span> <span class="n">seq_length</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculate the total coding capacity for a list of genes.</span>
 
 <span class="sd">    Parameters</span>
@@ -349,28 +350,28 @@
 <span class="sd">    -------</span>
 <span class="sd">    float</span>
 <span class="sd">        The total coding capacity.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="nb">sum</span><span class="p">((</span><span class="n">gene</span><span class="o">.</span><span class="n">end</span> <span class="o">-</span> <span class="n">gene</span><span class="o">.</span><span class="n">begin</span><span class="p">)</span> <span class="o">/</span> <span class="n">seq_length</span> <span class="k">for</span> <span class="n">gene</span> <span class="ow">in</span> <span class="n">genes</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="find_orientation">
 <a class="viewcode-back" href="../../source/suvtk.html#suvtk.features.find_orientation">[docs]</a>
-<span class="k">def</span> <span class="nf">find_orientation</span><span class="p">(</span><span class="n">genes</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">find_orientation</span><span class="p">(</span><span class="n">genes</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Calculate the sum of the strand orientations for a list of genes.</span>
 <span class="sd">    If the sum is zero, return the orientation of the largest gene.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    genes : list</span>
-<span class="sd">        A list of gene objects, each having &#39;strand&#39;, &#39;begin&#39;, and &#39;end&#39; attributes.</span>
+<span class="sd">        A list of gene objects, each having 'strand', 'begin', and 'end' attributes.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    int</span>
 <span class="sd">        The sum of strand orientations across all genes, or the orientation of the largest gene if the sum is zero.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">orientation_sum</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">gene</span><span class="o">.</span><span class="n">strand</span> <span class="k">for</span> <span class="n">gene</span> <span class="ow">in</span> <span class="n">genes</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">orientation_sum</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">genes</span><span class="p">:</span>
@@ -384,8 +385,8 @@
 
 <div class="viewcode-block" id="extract_gene_results">
 <a class="viewcode-back" href="../../source/suvtk.html#suvtk.features.extract_gene_results">[docs]</a>
-<span class="k">def</span> <span class="nf">extract_gene_results</span><span class="p">(</span><span class="n">genes</span><span class="p">,</span> <span class="n">record_id</span><span class="p">,</span> <span class="n">seq_length</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">extract_gene_results</span><span class="p">(</span><span class="n">genes</span><span class="p">,</span> <span class="n">record_id</span><span class="p">,</span> <span class="n">seq_length</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Extract gene prediction results for a sequence.</span>
 
 <span class="sd">    Parameters</span>
@@ -401,12 +402,12 @@
 <span class="sd">    -------</span>
 <span class="sd">    list</span>
 <span class="sd">        A list of gene prediction results.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="p">[</span>
         <span class="p">[</span>
             <span class="n">record_id</span><span class="p">,</span>
             <span class="n">seq_length</span><span class="p">,</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">record_id</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">record_id</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
             <span class="n">gene</span><span class="o">.</span><span class="n">begin</span><span class="p">,</span>
             <span class="n">gene</span><span class="o">.</span><span class="n">end</span><span class="p">,</span>
             <span class="n">gene</span><span class="o">.</span><span class="n">strand</span><span class="p">,</span>
@@ -421,8 +422,8 @@
 
 <div class="viewcode-block" id="write_proteins">
 <a class="viewcode-back" href="../../source/suvtk.html#suvtk.features.write_proteins">[docs]</a>
-<span class="k">def</span> <span class="nf">write_proteins</span><span class="p">(</span><span class="n">genes</span><span class="p">,</span> <span class="n">record_id</span><span class="p">,</span> <span class="n">dst_path</span><span class="p">,</span> <span class="n">overwrite</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_proteins</span><span class="p">(</span><span class="n">genes</span><span class="p">,</span> <span class="n">record_id</span><span class="p">,</span> <span class="n">dst_path</span><span class="p">,</span> <span class="n">overwrite</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Write protein translations to a file.</span>
 
 <span class="sd">    Parameters</span>
@@ -440,11 +441,11 @@
 <span class="sd">    -------</span>
 <span class="sd">    bool</span>
 <span class="sd">        Updated overwrite flag.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">dst_path</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span> <span class="k">if</span> <span class="n">overwrite</span> <span class="k">else</span> <span class="s2">&quot;a&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">dst</span><span class="p">:</span>
+<span class="sd">    """</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">dst_path</span><span class="p">,</span> <span class="s2">"w"</span> <span class="k">if</span> <span class="n">overwrite</span> <span class="k">else</span> <span class="s2">"a"</span><span class="p">)</span> <span class="k">as</span> <span class="n">dst</span><span class="p">:</span>
         <span class="n">genes</span><span class="o">.</span><span class="n">write_translations</span><span class="p">(</span>
             <span class="n">dst</span><span class="p">,</span>
-            <span class="n">sequence_id</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">record_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">sequence_id</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">record_id</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
             <span class="n">width</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span>
             <span class="n">translation_table</span><span class="o">=</span><span class="n">genes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">translation_table</span><span class="p">,</span>
             <span class="n">include_stop</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
@@ -455,8 +456,8 @@
 
 <div class="viewcode-block" id="write_nucleotides">
 <a class="viewcode-back" href="../../source/suvtk.html#suvtk.features.write_nucleotides">[docs]</a>
-<span class="k">def</span> <span class="nf">write_nucleotides</span><span class="p">(</span><span class="n">sequence</span><span class="p">,</span> <span class="n">output_handle</span><span class="p">,</span> <span class="n">overwrite</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_nucleotides</span><span class="p">(</span><span class="n">sequence</span><span class="p">,</span> <span class="n">output_handle</span><span class="p">,</span> <span class="n">overwrite</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Write nucleotide sequences to a file.</span>
 
 <span class="sd">    Parameters</span>
@@ -472,30 +473,30 @@
 <span class="sd">    -------</span>
 <span class="sd">    bool</span>
 <span class="sd">        Updated overwrite flag.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_handle</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span> <span class="k">if</span> <span class="n">overwrite</span> <span class="k">else</span> <span class="s2">&quot;a&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">dst</span><span class="p">:</span>
-        <span class="n">write</span><span class="p">(</span><span class="n">sequence</span><span class="p">,</span> <span class="n">dst</span><span class="p">,</span> <span class="s2">&quot;fasta&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_handle</span><span class="p">,</span> <span class="s2">"w"</span> <span class="k">if</span> <span class="n">overwrite</span> <span class="k">else</span> <span class="s2">"a"</span><span class="p">)</span> <span class="k">as</span> <span class="n">dst</span><span class="p">:</span>
+        <span class="n">write</span><span class="p">(</span><span class="n">sequence</span><span class="p">,</span> <span class="n">dst</span><span class="p">,</span> <span class="s2">"fasta"</span><span class="p">)</span>
     <span class="k">return</span> <span class="kc">False</span></div>
 
 
 
 <div class="viewcode-block" id="select_top_structure">
 <a class="viewcode-back" href="../../source/suvtk.html#suvtk.features.select_top_structure">[docs]</a>
-<span class="k">def</span> <span class="nf">select_top_structure</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">select_top_structure</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Select the top structure for each query based on the bitscore.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    df : pandas.DataFrame</span>
-<span class="sd">        A DataFrame with columns &#39;query&#39; and &#39;bits&#39;.</span>
+<span class="sd">        A DataFrame with columns 'query' and 'bits'.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    pandas.DataFrame</span>
 <span class="sd">        A DataFrame with the top structure for each query.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">highest_bits_idx</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;query&quot;</span><span class="p">)[</span><span class="s2">&quot;bits&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span>
+<span class="sd">    """</span>
+    <span class="n">highest_bits_idx</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"query"</span><span class="p">)[</span><span class="s2">"bits"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span>
     <span class="c1"># Select those rows</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">highest_bits_idx</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">result</span></div>
@@ -504,8 +505,8 @@
 
 <div class="viewcode-block" id="predict_orfs">
 <a class="viewcode-back" href="../../source/suvtk.html#suvtk.features.predict_orfs">[docs]</a>
-<span class="k">def</span> <span class="nf">predict_orfs</span><span class="p">(</span><span class="n">orf_finder</span><span class="p">,</span> <span class="n">seq</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">predict_orfs</span><span class="p">(</span><span class="n">orf_finder</span><span class="p">,</span> <span class="n">seq</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Find genes, compute coding capacity, and determine orientation.</span>
 
 <span class="sd">    Parameters</span>
@@ -519,7 +520,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    tuple</span>
 <span class="sd">        A tuple containing genes, coding capacity, orientation, and the ORF finder used.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">genes</span> <span class="o">=</span> <span class="n">orf_finder</span><span class="o">.</span><span class="n">find_genes</span><span class="p">(</span><span class="nb">bytes</span><span class="p">(</span><span class="n">seq</span><span class="p">))</span>
     <span class="n">coding_capacity</span> <span class="o">=</span> <span class="n">calculate_coding_capacity</span><span class="p">(</span><span class="n">genes</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">seq</span><span class="p">))</span>
     <span class="n">orientation</span> <span class="o">=</span> <span class="n">find_orientation</span><span class="p">(</span><span class="n">genes</span><span class="p">)</span>
@@ -529,8 +530,8 @@
 
 <div class="viewcode-block" id="get_lineage">
 <a class="viewcode-back" href="../../source/suvtk.html#suvtk.features.get_lineage">[docs]</a>
-<span class="k">def</span> <span class="nf">get_lineage</span><span class="p">(</span><span class="n">record_id</span><span class="p">,</span> <span class="n">taxonomy_data</span><span class="p">,</span> <span class="n">taxdb</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_lineage</span><span class="p">(</span><span class="n">record_id</span><span class="p">,</span> <span class="n">taxonomy_data</span><span class="p">,</span> <span class="n">taxdb</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Retrieve the lineage of a given record from the taxonomy table.</span>
 
 <span class="sd">    Parameters</span>
@@ -546,13 +547,13 @@
 <span class="sd">    -------</span>
 <span class="sd">    list</span>
 <span class="sd">        The lineage of the record.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">record_taxonomy</span> <span class="o">=</span> <span class="n">taxonomy_data</span><span class="p">[</span><span class="n">taxonomy_data</span><span class="p">[</span><span class="s2">&quot;contig&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">record_id</span><span class="p">]</span>
+<span class="sd">    """</span>
+    <span class="n">record_taxonomy</span> <span class="o">=</span> <span class="n">taxonomy_data</span><span class="p">[</span><span class="n">taxonomy_data</span><span class="p">[</span><span class="s2">"contig"</span><span class="p">]</span> <span class="o">==</span> <span class="n">record_id</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">record_taxonomy</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">[]</span>
-    <span class="c1"># taxid_dict = record_taxonomy.set_index(&quot;contig&quot;)[&quot;taxid&quot;].to_dict()</span>
-    <span class="n">tax</span> <span class="o">=</span> <span class="n">record_taxonomy</span><span class="p">[</span><span class="s2">&quot;taxonomy&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="s2">&quot; sp.&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">tax</span> <span class="o">==</span> <span class="s2">&quot;unclassified viruses&quot;</span><span class="p">:</span>
+    <span class="c1"># taxid_dict = record_taxonomy.set_index("contig")["taxid"].to_dict()</span>
+    <span class="n">tax</span> <span class="o">=</span> <span class="n">record_taxonomy</span><span class="p">[</span><span class="s2">"taxonomy"</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="s2">" sp."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">tax</span> <span class="o">==</span> <span class="s2">"unclassified viruses"</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">[]</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">taxid</span> <span class="o">=</span> <span class="n">taxopy</span><span class="o">.</span><span class="n">taxid_from_name</span><span class="p">(</span><span class="n">tax</span><span class="p">,</span> <span class="n">taxdb</span><span class="p">)</span>
@@ -560,7 +561,7 @@
         <span class="k">return</span> <span class="n">lineage</span>
     <span class="k">except</span> <span class="ne">IndexError</span><span class="p">:</span>
         <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Warning: &#39;</span><span class="si">{</span><span class="n">tax</span><span class="si">}</span><span class="s2">&#39; is not part of the official ICTV taxonomy. Its lineage can not be looked up and therefore the nucleotide reorientation could not be performed for </span><span class="si">{</span><span class="n">record_taxonomy</span><span class="p">[</span><span class="s1">&#39;contig&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"Warning: '</span><span class="si">{</span><span class="n">tax</span><span class="si">}</span><span class="s2">' is not part of the official ICTV taxonomy. Its lineage can not be looked up and therefore the nucleotide reorientation could not be performed for </span><span class="si">{</span><span class="n">record_taxonomy</span><span class="p">[</span><span class="s1">'contig'</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="p">[]</span></div>
 
@@ -569,8 +570,8 @@
 <span class="c1"># Functions to generate and save NCBI feature tables</span>
 <div class="viewcode-block" id="save_ncbi_feature_tables">
 <a class="viewcode-back" href="../../source/suvtk.html#suvtk.features.save_ncbi_feature_tables">[docs]</a>
-<span class="k">def</span> <span class="nf">save_ncbi_feature_tables</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s2">&quot;.&quot;</span><span class="p">,</span> <span class="n">single_file</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">save_ncbi_feature_tables</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s2">"."</span><span class="p">,</span> <span class="n">single_file</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Generate and save NCBI feature tables for sequences in a DataFrame.</span>
 
 <span class="sd">    This function creates a single feature table file by default, but can</span>
@@ -580,43 +581,43 @@
 <span class="sd">    ----------</span>
 <span class="sd">    df : pd.DataFrame</span>
 <span class="sd">        DataFrame containing sequence data with columns</span>
-<span class="sd">        [&#39;seqid&#39;, &#39;accession&#39;, &#39;start&#39;, &#39;end&#39;, &#39;strand&#39;, &#39;type&#39;,</span>
-<span class="sd">        &#39;Protein names&#39;, &#39;source&#39;, &#39;start_codon&#39;, &#39;partial_begin&#39;, &#39;partial_end&#39;].</span>
+<span class="sd">        ['seqid', 'accession', 'start', 'end', 'strand', 'type',</span>
+<span class="sd">        'Protein names', 'source', 'start_codon', 'partial_begin', 'partial_end'].</span>
 <span class="sd">    output_dir : str, optional</span>
-<span class="sd">        Directory path to save the feature tables. Defaults to &quot;.&quot;.</span>
+<span class="sd">        Directory path to save the feature tables. Defaults to ".".</span>
 <span class="sd">    single_file : bool, optional</span>
 <span class="sd">        If True, saves all features to one file; otherwise, saves separate files.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    None</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">if</span> <span class="n">single_file</span><span class="p">:</span>
-        <span class="n">filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">&quot;featuretable.tbl&quot;</span><span class="p">)</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">seqid</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;seqid&quot;</span><span class="p">):</span>
-                <span class="n">accession</span> <span class="o">=</span> <span class="n">group</span><span class="p">[</span><span class="s2">&quot;seqid&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-                <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&gt;Feature </span><span class="si">{</span><span class="n">accession</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">"featuretable.tbl"</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">seqid</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"seqid"</span><span class="p">):</span>
+                <span class="n">accession</span> <span class="o">=</span> <span class="n">group</span><span class="p">[</span><span class="s2">"seqid"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&gt;Feature </span><span class="si">{</span><span class="n">accession</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
                 <span class="n">write_feature_entries</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">group</span><span class="p">)</span>
-        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Saved: </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Saved: </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">&quot;feature_tables&quot;</span><span class="p">),</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">seqid</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;seqid&quot;</span><span class="p">):</span>
-            <span class="n">accession</span> <span class="o">=</span> <span class="n">group</span><span class="p">[</span><span class="s2">&quot;seqid&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-            <span class="n">filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">&quot;feature_tables&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">accession</span><span class="si">}</span><span class="s2">.tbl&quot;</span><span class="p">)</span>
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
-                <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&gt;Feature </span><span class="si">{</span><span class="n">accession</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">"feature_tables"</span><span class="p">),</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">seqid</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"seqid"</span><span class="p">):</span>
+            <span class="n">accession</span> <span class="o">=</span> <span class="n">group</span><span class="p">[</span><span class="s2">"seqid"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">"feature_tables"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">accession</span><span class="si">}</span><span class="s2">.tbl"</span><span class="p">)</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+                <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&gt;Feature </span><span class="si">{</span><span class="n">accession</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
                 <span class="n">write_feature_entries</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">group</span><span class="p">)</span>
-            <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Saved: </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+            <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Saved: </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="write_feature_entries">
 <a class="viewcode-back" href="../../source/suvtk.html#suvtk.features.write_feature_entries">[docs]</a>
-<span class="k">def</span> <span class="nf">write_feature_entries</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">group</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_feature_entries</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">group</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Helper function to write feature entries to a file.</span>
 
 <span class="sd">    Parameters</span>
@@ -629,138 +630,138 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    None</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
-        <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;start&quot;</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;end&quot;</span><span class="p">]</span>
+        <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"start"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]</span>
 
-        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;partial_end&quot;</span><span class="p">]:</span>
-            <span class="n">end</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&lt;</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;end&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;strand&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot;&gt;</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;end&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;partial_begin&quot;</span><span class="p">]</span> <span class="ow">and</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;strand&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
-            <span class="n">start</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&gt;</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;start&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"partial_end"</span><span class="p">]:</span>
+            <span class="n">end</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'end'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"strand"</span><span class="p">]</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"&gt;</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'end'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"partial_begin"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">row</span><span class="p">[</span><span class="s2">"strand"</span><span class="p">]</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+            <span class="n">start</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"&gt;</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'start'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="se">\t</span><span class="si">{</span><span class="n">start</span><span class="si">}</span><span class="se">\t</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;type&#39;</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
-            <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;strand&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span>
-            <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">start</span><span class="si">}</span><span class="se">\t</span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="se">\t</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;type&#39;</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="se">\t</span><span class="si">{</span><span class="n">start</span><span class="si">}</span><span class="se">\t</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'type'</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"strand"</span><span class="p">]</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span>
+            <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">start</span><span class="si">}</span><span class="se">\t</span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="se">\t</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'type'</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
         <span class="p">)</span>
 
         <span class="n">protein</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">row</span><span class="p">[</span><span class="s2">&quot;Protein names&quot;</span><span class="p">]</span>
-            <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;Protein names&quot;</span><span class="p">])</span>
-            <span class="k">else</span> <span class="s2">&quot;hypothetical protein&quot;</span>
+            <span class="n">row</span><span class="p">[</span><span class="s2">"Protein names"</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"Protein names"</span><span class="p">])</span>
+            <span class="k">else</span> <span class="s2">"hypothetical protein"</span>
         <span class="p">)</span>
-        <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\t\t\t</span><span class="s2">product</span><span class="se">\t</span><span class="si">{</span><span class="n">protein</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\t\t\t</span><span class="s2">inference</span><span class="se">\t</span><span class="s2">ab initio prediction:</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;source&#39;</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\t\t\t</span><span class="s2">product</span><span class="se">\t</span><span class="si">{</span><span class="n">protein</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\t\t\t</span><span class="s2">inference</span><span class="se">\t</span><span class="s2">ab initio prediction:</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'source'</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;start_codon&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;ATG&quot;</span><span class="p">:</span>
-            <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\t\t\t</span><span class="s2">note</span><span class="se">\t</span><span class="s2">Alternative start codon: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;start_codon&#39;</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">protein</span> <span class="o">!=</span> <span class="s2">&quot;hypothetical protein&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"start_codon"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"ATG"</span><span class="p">:</span>
+            <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\t\t\t</span><span class="s2">note</span><span class="se">\t</span><span class="s2">Alternative start codon: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'start_codon'</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">protein</span> <span class="o">!=</span> <span class="s2">"hypothetical protein"</span><span class="p">:</span>
             <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="se">\t\t\t</span><span class="s2">inference</span><span class="se">\t</span><span class="s2">alignment:</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;aligner&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;aligner_version&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">:UniProtKB:</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;Uniref_entry&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">,BFVD:</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;model&#39;</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="se">\t\t\t</span><span class="s2">inference</span><span class="se">\t</span><span class="s2">alignment:</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'aligner'</span><span class="p">]</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'aligner_version'</span><span class="p">]</span><span class="si">}</span><span class="s2">:UniProtKB:</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'Uniref_entry'</span><span class="p">]</span><span class="si">}</span><span class="s2">,BFVD:</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'model'</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
             <span class="p">)</span></div>
 
 
 
-<span class="nd">@click</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">short_help</span><span class="o">=</span><span class="s2">&quot;Create feature tables for sequences.&quot;</span><span class="p">)</span>
+<span class="nd">@click</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">short_help</span><span class="o">=</span><span class="s2">"Create feature tables for sequences."</span><span class="p">)</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;-i&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;--input&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;fasta_file&quot;</span><span class="p">,</span>
+    <span class="s2">"-i"</span><span class="p">,</span>
+    <span class="s2">"--input"</span><span class="p">,</span>
+    <span class="s2">"fasta_file"</span><span class="p">,</span>
     <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Input fasta file&quot;</span><span class="p">,</span>
+    <span class="n">help</span><span class="o">=</span><span class="s2">"Input fasta file"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;-o&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;--output&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;output_path&quot;</span><span class="p">,</span>
+    <span class="s2">"-o"</span><span class="p">,</span>
+    <span class="s2">"--output"</span><span class="p">,</span>
+    <span class="s2">"output_path"</span><span class="p">,</span>
     <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
-    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Output directory&quot;</span><span class="p">,</span>
+    <span class="n">help</span><span class="o">=</span><span class="s2">"Output directory"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;-d&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;--database&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;database&quot;</span><span class="p">,</span>
+    <span class="s2">"-d"</span><span class="p">,</span>
+    <span class="s2">"--database"</span><span class="p">,</span>
+    <span class="s2">"database"</span><span class="p">,</span>
     <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Path to the suvtk database folder.&quot;</span><span class="p">,</span>
+    <span class="n">help</span><span class="o">=</span><span class="s2">"Path to the suvtk database folder."</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="c1"># @click.option(</span>
-<span class="c1">#    &quot;-g&quot;,</span>
-<span class="c1">#    &quot;--translation-table&quot;,</span>
-<span class="c1">#    &quot;transl_table&quot;,</span>
+<span class="c1">#    "-g",</span>
+<span class="c1">#    "--translation-table",</span>
+<span class="c1">#    "transl_table",</span>
 <span class="c1">#    required=False,</span>
 <span class="c1">#    type=int,</span>
 <span class="c1">#    callback=validate_translation_table,</span>
 <span class="c1">#    default=1,</span>
-<span class="c1">#    metavar=&quot;&quot;,</span>
-<span class="c1">#    help=&quot;Translation table to use. Only genetic codes from https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi are allowed (1-6, 9-16, 21-31).&quot;,</span>
+<span class="c1">#    metavar="",</span>
+<span class="c1">#    help="Translation table to use. Only genetic codes from https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi are allowed (1-6, 9-16, 21-31).",</span>
 <span class="c1"># )</span>
+<span class="c1">#@click.option(</span>
+<span class="c1">#    "--coding-complete",</span>
+<span class="c1">#    required=False,</span>
+<span class="c1">#    is_flag=True,</span>
+<span class="c1">#    help="Do not predict incomplete genes (no stop codon) and only keep genomes that are 'coding complete' (&gt;50% coding capacity). [This can not be turned off for now]",  # TODO: check on pyrodigal to implement fixed start codon</span>
+<span class="c1">#)</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;--coding-complete&quot;</span><span class="p">,</span>
+    <span class="s2">"--phage"</span><span class="p">,</span>
     <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">is_flag</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Do not predict incomplete genes (no stop codon) and only keep genomes that are &#39;coding complete&#39; (&gt;50</span><span class="si">% c</span><span class="s2">oding capacity). [This can not be turned off for now]&quot;</span><span class="p">,</span>  <span class="c1"># TODO: check on pyrodigal to implement fixed start codon</span>
+    <span class="n">help</span><span class="o">=</span><span class="s2">"Use pyrodigal-gv for phage ORF prediction instead of the default pyrodigal-rv."</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;--phage&quot;</span><span class="p">,</span>
-    <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="n">is_flag</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Input sequences are phage genomes (use pyrodigal-gv for ORF prediction).&quot;</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;--taxonomy&quot;</span><span class="p">,</span>
+    <span class="s2">"--taxonomy"</span><span class="p">,</span>
     <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Taxonomy file to adjust sequence orientation (ssRNA- sequences will get 3&#39; -&gt; 5&#39; orientation, all others 5&#39; -&gt; 3&#39;).&quot;</span><span class="p">,</span>
+    <span class="n">help</span><span class="o">=</span><span class="s2">"Taxonomy file to adjust sequence orientation (ssRNA- sequences will get 3' -&gt; 5' orientation, all others 5' -&gt; 3')."</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;--separate-files&quot;</span><span class="p">,</span>
+    <span class="s2">"--separate-files"</span><span class="p">,</span>
     <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">is_flag</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Save feature tables into separate files&quot;</span><span class="p">,</span>
+    <span class="n">help</span><span class="o">=</span><span class="s2">"Save feature tables into separate files"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;-t&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;--threads&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;threads&quot;</span><span class="p">,</span>
+    <span class="s2">"-t"</span><span class="p">,</span>
+    <span class="s2">"--threads"</span><span class="p">,</span>
+    <span class="s2">"threads"</span><span class="p">,</span>
     <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">default</span><span class="o">=</span><span class="n">utils</span><span class="o">.</span><span class="n">get_available_cpus</span><span class="p">(),</span>
     <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span>
-    <span class="n">metavar</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Number of threads to use&quot;</span><span class="p">,</span>
+    <span class="n">metavar</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+    <span class="n">help</span><span class="o">=</span><span class="s2">"Number of threads to use"</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="k">def</span> <span class="nf">features</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">features</span><span class="p">(</span>
     <span class="n">fasta_file</span><span class="p">,</span>
     <span class="n">output_path</span><span class="p">,</span>
     <span class="n">database</span><span class="p">,</span>
     <span class="c1"># transl_table,</span>
-    <span class="n">coding_complete</span><span class="p">,</span>
+    <span class="c1"># coding_complete,</span>
     <span class="n">phage</span><span class="p">,</span>
     <span class="n">taxonomy</span><span class="p">,</span>
     <span class="n">separate_files</span><span class="p">,</span>
     <span class="n">threads</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Create feature tables for sequences from an input fasta file.</span>
 
 <span class="sd">    This command processes the input sequences to predict open reading frames (ORFs),</span>
 <span class="sd">    aligns the predicted protein sequences against a specified database with proteins and their function, and generates</span>
 <span class="sd">    feature tables for submission to GenBank.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">output_path</span><span class="p">):</span>
         <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Warning: Output directory &#39;</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">&#39; already exists and will be overwritten.&quot;</span>
+            <span class="sa">f</span><span class="s2">"Warning: Output directory '</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">' already exists and will be overwritten."</span>
         <span class="p">)</span>
 
     <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-    <span class="n">records</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">Bio</span><span class="o">.</span><span class="n">SeqIO</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">fasta_file</span><span class="p">,</span> <span class="s2">&quot;fasta&quot;</span><span class="p">))</span>
+    <span class="n">records</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">Bio</span><span class="o">.</span><span class="n">SeqIO</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">fasta_file</span><span class="p">,</span> <span class="s2">"fasta"</span><span class="p">))</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">records</span><span class="p">:</span>
-        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error: no sequences found in &#39;</span><span class="si">{</span><span class="n">fasta_file</span><span class="si">}</span><span class="s2">&#39;. Exiting.&quot;</span><span class="p">)</span>
+        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error: no sequences found in '</span><span class="si">{</span><span class="n">fasta_file</span><span class="si">}</span><span class="s2">'. Exiting."</span><span class="p">)</span>
         <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 
     <span class="c1"># Ensure training set has at least 20,000 bases by duplicating sequences if needed.</span>
@@ -769,22 +770,22 @@
 
     <span class="c1"># if total_bases &lt; 20000:</span>
     <span class="c1">#    click.echo(</span>
-    <span class="c1">#        f&quot;Warning: total sequence length across {len(records)} record(s) is {total_bases} bases (&lt;20000). &quot;</span>
-    <span class="c1">#        &quot;Sequences will be duplicated for training only so the ORF finder has enough data.&quot;</span>
+    <span class="c1">#        f"Warning: total sequence length across {len(records)} record(s) is {total_bases} bases (&lt;20000). "</span>
+    <span class="c1">#        "Sequences will be duplicated for training only so the ORF finder has enough data."</span>
     <span class="c1">#    )</span>
     <span class="c1">#    # Duplicate the entire set of original records until we exceed 20,000 bases</span>
     <span class="c1">#    while sum(len(rec.seq) for rec in training_records) &lt; 20000:</span>
     <span class="c1">#        training_records.extend(records)</span>
     <span class="c1">#    new_total = sum(len(rec.seq) for rec in training_records)</span>
     <span class="c1">#    click.echo(</span>
-    <span class="c1">#        f&quot;Training set length after duplication: {new_total} bases ({len(training_records)} records).&quot;</span>
+    <span class="c1">#        f"Training set length after duplication: {new_total} bases ({len(training_records)} records)."</span>
     <span class="c1">#    )</span>
 
     <span class="c1"># Train ORF finder using the possibly-duplicated training_records.</span>
     <span class="k">if</span> <span class="n">phage</span><span class="p">:</span>
-        <span class="n">orf_finder1</span> <span class="o">=</span> <span class="n">pyrodigal_gv</span><span class="o">.</span><span class="n">ViralGeneFinder</span><span class="p">(</span><span class="n">closed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">orf_finder1</span> <span class="o">=</span> <span class="n">pyrodigal_gv</span><span class="o">.</span><span class="n">ViralGeneFinder</span><span class="p">(</span><span class="n">meta</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">orf_finder1</span> <span class="o">=</span> <span class="n">pyrodigal_rv</span><span class="o">.</span><span class="n">ViralGeneFinder</span><span class="p">(</span><span class="n">closed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">orf_finder1</span> <span class="o">=</span> <span class="n">pyrodigal_rv</span><span class="o">.</span><span class="n">ViralGeneFinder</span><span class="p">(</span><span class="n">meta</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="c1"># training_info = orf_finder.train(</span>
     <span class="c1">#    *(bytes(seq.seq) for seq in training_records), translation_table=transl_table</span>
@@ -795,7 +796,7 @@
     <span class="c1">#    meta=False, viral_only=True, closed=True, training_info=training_info</span>
     <span class="c1"># )</span>
 
-    <span class="c1"># Not possible for now because pyrodigal does not support &#39;closed=[True, False]&#39; yet</span>
+    <span class="c1"># Not possible for now because pyrodigal does not support 'closed=[True, False]' yet</span>
     <span class="c1"># orf_finder2 = pyrodigal_gv.ViralGeneFinder(</span>
     <span class="c1">#    meta=False, viral_only=True, closed=[True, False], training_info=training_info</span>
     <span class="c1"># )</span>
@@ -804,15 +805,15 @@
     <span class="c1"># TODO: check taxonomy and expected translation table from pyrodigal</span>
     <span class="k">if</span> <span class="n">taxonomy</span><span class="p">:</span>
         <span class="n">taxdb</span> <span class="o">=</span> <span class="n">taxopy</span><span class="o">.</span><span class="n">TaxDb</span><span class="p">(</span>
-            <span class="n">nodes_dmp</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="s2">&quot;nodes.dmp&quot;</span><span class="p">),</span>
-            <span class="n">names_dmp</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="s2">&quot;names.dmp&quot;</span><span class="p">),</span>
+            <span class="n">nodes_dmp</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="s2">"nodes.dmp"</span><span class="p">),</span>
+            <span class="n">names_dmp</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="s2">"names.dmp"</span><span class="p">),</span>
         <span class="p">)</span>
 
-        <span class="n">taxonomy_data</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">safe_read_csv</span><span class="p">(</span><span class="n">taxonomy</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">taxonomy_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">taxonomy</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Define output paths</span>
-    <span class="n">prot_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">&quot;proteins.faa&quot;</span><span class="p">)</span>
-    <span class="n">nucl_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">&quot;reoriented_nucleotide_sequences.fna&quot;</span><span class="p">)</span>
+    <span class="n">prot_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">"proteins.faa"</span><span class="p">)</span>
+    <span class="n">nucl_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">"reoriented_nucleotide_sequences.fna"</span><span class="p">)</span>
 
     <span class="n">results</span><span class="p">,</span> <span class="n">no_orf_pred</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
     <span class="n">overwrite</span><span class="p">,</span> <span class="n">overwrite_n</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span>
@@ -828,15 +829,15 @@
         <span class="c1"># Commented out because it is not possible to use orf_finder2 yet</span>
         <span class="c1"># If coding capacity is too low, use orf_finder2 instead</span>
         <span class="c1"># if coding_capacity &lt; 0.5 and not coding_complete:</span>
-        <span class="c1">#    # click.echo(f&quot;Repredicting ORFs for {record.id} due to low coding capacity.&quot;)</span>
+        <span class="c1">#    # click.echo(f"Repredicting ORFs for {record.id} due to low coding capacity.")</span>
         <span class="c1">#    genes, coding_capacity, orientation, chosen_orf_finder = predict_orfs(</span>
         <span class="c1">#        orf_finder2, record.seq</span>
         <span class="c1">#    )</span>
 
         <span class="k">if</span> <span class="n">coding_capacity</span> <span class="o">&gt;=</span> <span class="mf">0.5</span><span class="p">:</span>
             <span class="c1"># Adjust orientation based on lineage</span>
-            <span class="k">if</span> <span class="p">(</span><span class="n">orientation</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="s2">&quot;Negarnaviricota&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">lineage</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span>
-                <span class="n">orientation</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="s2">&quot;Negarnaviricota&quot;</span> <span class="ow">in</span> <span class="n">lineage</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">orientation</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="s2">"Negarnaviricota"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">lineage</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span>
+                <span class="n">orientation</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="s2">"Negarnaviricota"</span> <span class="ow">in</span> <span class="n">lineage</span>
             <span class="p">):</span>
                 <span class="n">record</span><span class="o">.</span><span class="n">seq</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">seq</span><span class="o">.</span><span class="n">reverse_complement</span><span class="p">()</span>
                 <span class="n">genes</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">predict_orfs</span><span class="p">(</span>
@@ -849,169 +850,171 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">no_orf_pred</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
             <span class="c1"># click.echo(</span>
-            <span class="c1">#    f&quot;No ORF predictions with start site and &gt;50% coding capacity for {record.id}.&quot;</span>
+            <span class="c1">#    f"No ORF predictions with start site and &gt;50% coding capacity for {record.id}."</span>
             <span class="c1"># )</span>
 
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">&quot;no_ORF_prediction.txt&quot;</span><span class="p">),</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">"no_ORF_prediction.txt"</span><span class="p">),</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">no_orf_pred</span><span class="p">:</span>
-            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">line</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">line</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Create DataFrame from results</span>
     <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s2">&quot;seqid&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;seq_length&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;orf&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;start&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;end&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;strand&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;start_codon&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;partial_begin&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;partial_end&quot;</span><span class="p">,</span>
+        <span class="s2">"seqid"</span><span class="p">,</span>
+        <span class="s2">"seq_length"</span><span class="p">,</span>
+        <span class="s2">"orf"</span><span class="p">,</span>
+        <span class="s2">"start"</span><span class="p">,</span>
+        <span class="s2">"end"</span><span class="p">,</span>
+        <span class="s2">"strand"</span><span class="p">,</span>
+        <span class="s2">"start_codon"</span><span class="p">,</span>
+        <span class="s2">"partial_begin"</span><span class="p">,</span>
+        <span class="s2">"partial_end"</span><span class="p">,</span>
     <span class="p">]</span>
     <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span>
 
-    <span class="n">feat_pred</span> <span class="o">=</span> <span class="s2">&quot;pyrodigal-gv&quot;</span>
-    <span class="n">feat_pred_version</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">pyrodigal_gv</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">if</span> <span class="n">phage</span><span class="p">:</span>
+        <span class="n">feat_pred</span> <span class="o">=</span> <span class="s2">"pyrodigal-gv"</span>
+        <span class="n">feat_pred_version</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">pyrodigal_gv</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">feat_pred</span> <span class="o">=</span> <span class="s2">"pyrodigal-rv"</span>
+        <span class="n">feat_pred_version</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">pyrodigal_rv</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2">"</span>
 
-    <span class="n">df</span><span class="p">[</span><span class="s2">&quot;seqid&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;seqid&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-    <span class="n">df</span><span class="p">[</span><span class="s2">&quot;type&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;CDS&quot;</span>
-    <span class="n">df</span><span class="p">[</span><span class="s2">&quot;source&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">feat_pred</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">feat_pred_version</span><span class="si">}</span><span class="s2">&quot;</span>
-    <span class="c1"># df[&quot;source&quot;] = f&quot;pyrodigal-gv&quot;</span>
-    <span class="c1"># df[&quot;annotation_source&quot;]=f&quot;BFVD (https://doi.org/10.1093/nar/gkae1119)&quot;</span>
-    <span class="n">df</span><span class="p">[</span><span class="s2">&quot;annotation_source&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;UniProtKB&quot;</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"seqid"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"seqid"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"CDS"</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">feat_pred</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">feat_pred_version</span><span class="si">}</span><span class="s2">"</span>
+    <span class="c1"># df["source"] = f"pyrodigal-gv"</span>
+    <span class="c1"># df["annotation_source"]=f"BFVD (https://doi.org/10.1093/nar/gkae1119)"</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"annotation_source"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"UniProtKB"</span>
 
-    <span class="c1"># Cmd = &quot;diamond blastp &quot;</span>
-    <span class="c1"># Cmd += f&quot;--db {database}/foldseek_db/bfvd.dmnd &quot;</span>
-    <span class="c1"># Cmd += f&quot;--query {output_path}/proteins.faa &quot;</span>
-    <span class="c1"># Cmd += f&quot;--out {output_path}/alignment.m8 &quot;</span>
-    <span class="c1"># Cmd += &quot;--threads {threads} &quot;</span>
-    <span class="c1"># Cmd += &quot;--sensitive &quot;</span>
-    <span class="c1"># Cmd += &quot;--index-chunks 1 &quot;</span>
-    <span class="c1"># Cmd += &quot;--block-size 8 &quot;</span>
-    <span class="c1"># Cmd += &quot;--unal 1 &quot;</span>
-    <span class="c1"># Cmd += &quot;--tmpdir /dev/shm &quot;</span>
-    <span class="c1"># Cmd += &quot;--outfmt 6 qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore&quot;</span>
+    <span class="c1"># Cmd = "diamond blastp "</span>
+    <span class="c1"># Cmd += f"--db {database}/foldseek_db/bfvd.dmnd "</span>
+    <span class="c1"># Cmd += f"--query {output_path}/proteins.faa "</span>
+    <span class="c1"># Cmd += f"--out {output_path}/alignment.m8 "</span>
+    <span class="c1"># Cmd += "--threads {threads} "</span>
+    <span class="c1"># Cmd += "--sensitive "</span>
+    <span class="c1"># Cmd += "--index-chunks 1 "</span>
+    <span class="c1"># Cmd += "--block-size 8 "</span>
+    <span class="c1"># Cmd += "--unal 1 "</span>
+    <span class="c1"># Cmd += "--tmpdir /dev/shm "</span>
+    <span class="c1"># Cmd += "--outfmt 6 qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore"</span>
     <span class="c1"># utils.Exec(Cmd)</span>
     <span class="c1">#</span>
-    <span class="c1"># aligner = &quot;Diamond&quot;</span>
-    <span class="c1"># aligner_version = utils.Exec(&quot;diamond version&quot;, capture=True)</span>
+    <span class="c1"># aligner = "Diamond"</span>
+    <span class="c1"># aligner_version = utils.Exec("diamond version", capture=True)</span>
     <span class="c1"># aligner_version = aligner_version.strip().split()[2]</span>
 
-    <span class="n">m8_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">&quot;alignment.m8&quot;</span><span class="p">)</span>
+    <span class="n">m8_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">"alignment.m8"</span><span class="p">)</span>
 
-    <span class="n">Cmd</span> <span class="o">=</span> <span class="s2">&quot;mmseqs easy-search &quot;</span>
-    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">prot_path</span><span class="si">}</span><span class="s2"> &quot;</span>  <span class="c1"># input</span>
-    <span class="n">Cmd</span> <span class="o">+=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="s2">&quot;bfvd&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot; &quot;</span>  <span class="c1"># database</span>
-    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">m8_path</span><span class="si">}</span><span class="s2"> &quot;</span>  <span class="c1"># output</span>
-    <span class="n">Cmd</span> <span class="o">+=</span> <span class="s2">&quot;tmp &quot;</span>  <span class="c1"># temp directory</span>
-    <span class="n">Cmd</span> <span class="o">+=</span> <span class="s2">&quot;-s 7.5 &quot;</span>
-    <span class="n">Cmd</span> <span class="o">+=</span> <span class="s2">&quot;--format-mode 0 &quot;</span>
-    <span class="n">Cmd</span> <span class="o">+=</span> <span class="s2">&quot;--format-output query,target,pident,alnlen,mismatch,gapopen,qstart,qend,tstart,tend,evalue,bits &quot;</span>
-    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;--threads </span><span class="si">{</span><span class="n">threads</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">Cmd</span> <span class="o">=</span> <span class="s2">"mmseqs easy-search "</span>
+    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prot_path</span><span class="si">}</span><span class="s2"> "</span>  <span class="c1"># input</span>
+    <span class="n">Cmd</span> <span class="o">+=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="s2">"bfvd"</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" "</span>  <span class="c1"># database</span>
+    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">m8_path</span><span class="si">}</span><span class="s2"> "</span>  <span class="c1"># output</span>
+    <span class="n">Cmd</span> <span class="o">+=</span> <span class="s2">"tmp "</span>  <span class="c1"># temp directory</span>
+    <span class="n">Cmd</span> <span class="o">+=</span> <span class="s2">"-s 7.5 "</span>
+    <span class="n">Cmd</span> <span class="o">+=</span> <span class="s2">"--format-mode 0 "</span>
+    <span class="n">Cmd</span> <span class="o">+=</span> <span class="s2">"--format-output query,target,pident,alnlen,mismatch,gapopen,qstart,qend,tstart,tend,evalue,bits "</span>
+    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"--threads </span><span class="si">{</span><span class="n">threads</span><span class="si">}</span><span class="s2">"</span>
     <span class="n">utils</span><span class="o">.</span><span class="n">Exec</span><span class="p">(</span><span class="n">Cmd</span><span class="p">)</span>
 
-    <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="s2">&quot;tmp&quot;</span><span class="p">)</span>
+    <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="s2">"tmp"</span><span class="p">)</span>
 
-    <span class="n">aligner</span> <span class="o">=</span> <span class="s2">&quot;MMseqs2&quot;</span>
-    <span class="n">aligner_version</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">Exec</span><span class="p">(</span><span class="s2">&quot;mmseqs version&quot;</span><span class="p">,</span> <span class="n">capture</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="n">aligner</span> <span class="o">=</span> <span class="s2">"MMseqs2"</span>
+    <span class="n">aligner_version</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">Exec</span><span class="p">(</span><span class="s2">"mmseqs version"</span><span class="p">,</span> <span class="n">capture</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
-    <span class="n">m8</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">safe_read_csv</span><span class="p">(</span>
+    <span class="n">m8</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
         <span class="n">m8_path</span><span class="p">,</span>
-        <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span>
         <span class="n">header</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">m8</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
+    <span class="n">m8</span> <span class="o">=</span> <span class="n">m8</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
         <span class="p">{</span>
-            <span class="mi">0</span><span class="p">:</span> <span class="s2">&quot;query&quot;</span><span class="p">,</span>
-            <span class="mi">1</span><span class="p">:</span> <span class="s2">&quot;target&quot;</span><span class="p">,</span>
-            <span class="mi">2</span><span class="p">:</span> <span class="s2">&quot;pident&quot;</span><span class="p">,</span>
-            <span class="mi">3</span><span class="p">:</span> <span class="s2">&quot;len&quot;</span><span class="p">,</span>
-            <span class="mi">4</span><span class="p">:</span> <span class="s2">&quot;mismatch&quot;</span><span class="p">,</span>
-            <span class="mi">5</span><span class="p">:</span> <span class="s2">&quot;gapopen&quot;</span><span class="p">,</span>
-            <span class="mi">6</span><span class="p">:</span> <span class="s2">&quot;qstart&quot;</span><span class="p">,</span>
-            <span class="mi">7</span><span class="p">:</span> <span class="s2">&quot;qend&quot;</span><span class="p">,</span>
-            <span class="mi">8</span><span class="p">:</span> <span class="s2">&quot;tstart&quot;</span><span class="p">,</span>
-            <span class="mi">9</span><span class="p">:</span> <span class="s2">&quot;tend&quot;</span><span class="p">,</span>
-            <span class="mi">10</span><span class="p">:</span> <span class="s2">&quot;evalue&quot;</span><span class="p">,</span>
-            <span class="mi">11</span><span class="p">:</span> <span class="s2">&quot;bits&quot;</span><span class="p">,</span>
+            <span class="mi">0</span><span class="p">:</span> <span class="s2">"query"</span><span class="p">,</span>
+            <span class="mi">1</span><span class="p">:</span> <span class="s2">"target"</span><span class="p">,</span>
+            <span class="mi">2</span><span class="p">:</span> <span class="s2">"pident"</span><span class="p">,</span>
+            <span class="mi">3</span><span class="p">:</span> <span class="s2">"len"</span><span class="p">,</span>
+            <span class="mi">4</span><span class="p">:</span> <span class="s2">"mismatch"</span><span class="p">,</span>
+            <span class="mi">5</span><span class="p">:</span> <span class="s2">"gapopen"</span><span class="p">,</span>
+            <span class="mi">6</span><span class="p">:</span> <span class="s2">"qstart"</span><span class="p">,</span>
+            <span class="mi">7</span><span class="p">:</span> <span class="s2">"qend"</span><span class="p">,</span>
+            <span class="mi">8</span><span class="p">:</span> <span class="s2">"tstart"</span><span class="p">,</span>
+            <span class="mi">9</span><span class="p">:</span> <span class="s2">"tend"</span><span class="p">,</span>
+            <span class="mi">10</span><span class="p">:</span> <span class="s2">"evalue"</span><span class="p">,</span>
+            <span class="mi">11</span><span class="p">:</span> <span class="s2">"bits"</span><span class="p">,</span>
         <span class="p">},</span>
-        <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-        <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">axis</span><span class="o">=</span><span class="mi">1</span>
     <span class="p">)</span>
 
-    <span class="n">m8</span> <span class="o">=</span> <span class="n">m8</span><span class="p">[</span><span class="n">m8</span><span class="p">[</span><span class="s2">&quot;evalue&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1e-3</span><span class="p">]</span>
+    <span class="n">m8</span> <span class="o">=</span> <span class="n">m8</span><span class="p">[</span><span class="n">m8</span><span class="p">[</span><span class="s2">"evalue"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1e-3</span><span class="p">]</span>
 
-    <span class="n">m8</span><span class="p">[</span><span class="s2">&quot;aligner&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">aligner</span>
-    <span class="n">m8</span><span class="p">[</span><span class="s2">&quot;aligner_version&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">aligner_version</span>
+    <span class="n">m8</span><span class="p">[</span><span class="s2">"aligner"</span><span class="p">]</span> <span class="o">=</span> <span class="n">aligner</span>
+    <span class="n">m8</span><span class="p">[</span><span class="s2">"aligner_version"</span><span class="p">]</span> <span class="o">=</span> <span class="n">aligner_version</span>
 
     <span class="n">m8_top</span> <span class="o">=</span> <span class="n">select_top_structure</span><span class="p">(</span><span class="n">m8</span><span class="p">)</span>
 
     <span class="c1"># TODO find better solution for protein names?</span>
-    <span class="n">names_df</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">safe_read_csv</span><span class="p">(</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="s2">&quot;bfvd_uniprot_names.tsv&quot;</span><span class="p">),</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span>
+    <span class="n">names_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="s2">"bfvd_uniprot_names.tsv"</span><span class="p">),</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span>
     <span class="p">)</span>
 
     <span class="c1"># remove all trailing strings within brackets from protein names</span>
-    <span class="n">names_df</span><span class="p">[</span><span class="s2">&quot;Protein names&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">names_df</span><span class="p">[</span><span class="s2">&quot;Protein names&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
-        <span class="sa">r</span><span class="s2">&quot;[\(\[].*?[\)\]]$&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">True</span>
+    <span class="n">names_df</span><span class="p">[</span><span class="s2">"Protein names"</span><span class="p">]</span> <span class="o">=</span> <span class="n">names_df</span><span class="p">[</span><span class="s2">"Protein names"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+        <span class="sa">r</span><span class="s2">"[\(\[].*?[\)\]]$"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
 
     <span class="c1"># TODO find better solution for protein metadata?</span>
-    <span class="n">meta_df</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">safe_read_csv</span><span class="p">(</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="s2">&quot;bfvd_metadata.tsv&quot;</span><span class="p">),</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">None</span>
+    <span class="n">meta_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="s2">"bfvd_metadata.tsv"</span><span class="p">),</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">None</span>
     <span class="p">)</span>
 
-    <span class="n">meta_df</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
+    <span class="n">meta_df</span> <span class="o">=</span> <span class="n">meta_df</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
         <span class="p">{</span>
-            <span class="mi">0</span><span class="p">:</span> <span class="s2">&quot;Uniref_entry&quot;</span><span class="p">,</span>
-            <span class="mi">1</span><span class="p">:</span> <span class="s2">&quot;model&quot;</span><span class="p">,</span>
-            <span class="mi">2</span><span class="p">:</span> <span class="s2">&quot;length&quot;</span><span class="p">,</span>
-            <span class="mi">3</span><span class="p">:</span> <span class="s2">&quot;avg_pLDDT&quot;</span><span class="p">,</span>
-            <span class="mi">4</span><span class="p">:</span> <span class="s2">&quot;pTM&quot;</span><span class="p">,</span>
-            <span class="mi">5</span><span class="p">:</span> <span class="s2">&quot;splitted&quot;</span><span class="p">,</span>
+            <span class="mi">0</span><span class="p">:</span> <span class="s2">"Uniref_entry"</span><span class="p">,</span>
+            <span class="mi">1</span><span class="p">:</span> <span class="s2">"model"</span><span class="p">,</span>
+            <span class="mi">2</span><span class="p">:</span> <span class="s2">"length"</span><span class="p">,</span>
+            <span class="mi">3</span><span class="p">:</span> <span class="s2">"avg_pLDDT"</span><span class="p">,</span>
+            <span class="mi">4</span><span class="p">:</span> <span class="s2">"pTM"</span><span class="p">,</span>
+            <span class="mi">5</span><span class="p">:</span> <span class="s2">"splitted"</span><span class="p">,</span>
         <span class="p">},</span>
-        <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-        <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">axis</span><span class="o">=</span><span class="mi">1</span>
     <span class="p">)</span>
 
-    <span class="n">meta_df</span><span class="p">[</span><span class="s2">&quot;model&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">meta_df</span><span class="p">[</span><span class="s2">&quot;model&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;.pdb&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+    <span class="n">meta_df</span><span class="p">[</span><span class="s2">"model"</span><span class="p">]</span> <span class="o">=</span> <span class="n">meta_df</span><span class="p">[</span><span class="s2">"model"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">".pdb"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
 
     <span class="n">merged_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
-        <span class="n">meta_df</span><span class="p">,</span> <span class="n">names_df</span><span class="p">,</span> <span class="n">left_on</span><span class="o">=</span><span class="s2">&quot;Uniref_entry&quot;</span><span class="p">,</span> <span class="n">right_on</span><span class="o">=</span><span class="s2">&quot;From&quot;</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span>
+        <span class="n">meta_df</span><span class="p">,</span> <span class="n">names_df</span><span class="p">,</span> <span class="n">left_on</span><span class="o">=</span><span class="s2">"Uniref_entry"</span><span class="p">,</span> <span class="n">right_on</span><span class="o">=</span><span class="s2">"From"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span>
     <span class="p">)</span>
 
     <span class="n">prot_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
-        <span class="n">m8_top</span><span class="p">,</span> <span class="n">merged_df</span><span class="p">,</span> <span class="n">left_on</span><span class="o">=</span><span class="s2">&quot;target&quot;</span><span class="p">,</span> <span class="n">right_on</span><span class="o">=</span><span class="s2">&quot;model&quot;</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span>
+        <span class="n">m8_top</span><span class="p">,</span> <span class="n">merged_df</span><span class="p">,</span> <span class="n">left_on</span><span class="o">=</span><span class="s2">"target"</span><span class="p">,</span> <span class="n">right_on</span><span class="o">=</span><span class="s2">"model"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span>
     <span class="p">)</span>
 
-    <span class="c1"># prot_df[&quot;Protein names&quot;]</span>
+    <span class="c1"># prot_df["Protein names"]</span>
 
-    <span class="n">prot_df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">&quot;tophit_info.tsv&quot;</span><span class="p">),</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">prot_df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">"tophit_info.tsv"</span><span class="p">),</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="n">diamond</span> <span class="o">=</span> <span class="n">prot_df</span>
-    <span class="n">final_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">diamond</span><span class="p">,</span> <span class="n">left_on</span><span class="o">=</span><span class="s2">&quot;orf&quot;</span><span class="p">,</span> <span class="n">right_on</span><span class="o">=</span><span class="s2">&quot;query&quot;</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
+    <span class="n">final_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">diamond</span><span class="p">,</span> <span class="n">left_on</span><span class="o">=</span><span class="s2">"orf"</span><span class="p">,</span> <span class="n">right_on</span><span class="o">=</span><span class="s2">"query"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
 
     <span class="n">single_file</span> <span class="o">=</span> <span class="kc">False</span> <span class="k">if</span> <span class="n">separate_files</span> <span class="k">else</span> <span class="kc">True</span>
     <span class="c1"># Call the function to save feature tables</span>
     <span class="n">save_ncbi_feature_tables</span><span class="p">(</span>
-        <span class="n">final_df</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">single_file</span><span class="o">=</span><span class="n">single_file</span>
+        <span class="n">final_df</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">single_file</span><span class="o">=</span><span class="n">single_file</span>
     <span class="p">)</span>
 
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">&quot;miuvig_features.tsv&quot;</span><span class="p">),</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
-        <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;MIUVIG_parameter</span><span class="se">\t</span><span class="s2">value</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">"miuvig_features.tsv"</span><span class="p">),</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+        <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"MIUVIG_parameter</span><span class="se">\t</span><span class="s2">value</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span>
-            <span class="c1"># f&quot;feat_pred\t{feat_pred};{feat_pred_version};-g {transl_table} -c, default otherwise\n&quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;feat_pred</span><span class="se">\t</span><span class="si">{</span><span class="n">feat_pred</span><span class="si">}</span><span class="s2">;</span><span class="si">{</span><span class="n">feat_pred_version</span><span class="si">}</span><span class="s2">;-c, default otherwise</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="c1"># f"feat_pred\t{feat_pred};{feat_pred_version};-g {transl_table} -c, default otherwise\n"</span>
+            <span class="sa">f</span><span class="s2">"feat_pred</span><span class="se">\t</span><span class="si">{</span><span class="n">feat_pred</span><span class="si">}</span><span class="s2">;</span><span class="si">{</span><span class="n">feat_pred_version</span><span class="si">}</span><span class="s2">;-c, default otherwise</span><span class="se">\n</span><span class="s2">"</span>
         <span class="p">)</span>
         <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span>
-            <span class="s2">&quot;ref_db</span><span class="se">\t</span><span class="s2">BFVD;2023_02;https://bfvd.steineggerlab.workers.dev</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="s2">"ref_db</span><span class="se">\t</span><span class="s2">BFVD;2023_02;https://bfvd.steineggerlab.workers.dev</span><span class="se">\n</span><span class="s2">"</span>
         <span class="p">)</span>  <span class="c1"># TODO: read DB version from version.txt or something</span>
         <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;sim_search_meth</span><span class="se">\t</span><span class="si">{</span><span class="n">aligner</span><span class="si">}</span><span class="s2">;</span><span class="si">{</span><span class="n">aligner_version</span><span class="si">}</span><span class="s2">;-s 7.5, default otherwise</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"sim_search_meth</span><span class="se">\t</span><span class="si">{</span><span class="n">aligner</span><span class="si">}</span><span class="s2">;</span><span class="si">{</span><span class="n">aligner_version</span><span class="si">}</span><span class="s2">;-s 7.5, default otherwise</span><span class="se">\n</span><span class="s2">"</span>
         <span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">features</span><span class="p">()</span>
 </pre></div>
         </article>
@@ -1052,12 +1055,12 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=ac95100c"></script>
-    <script src="../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../../_static/documentation_options.js?v=95e61db4"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     </body>
 </html>

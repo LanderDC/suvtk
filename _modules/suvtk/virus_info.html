@@ -6,12 +6,13 @@
         <link rel="prefetch" href="../../_static/logo_light.svg" as="image">
         <link rel="prefetch" href="../../_static/logo_dark.svg" as="image">
 
-    <!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
-        <title>suvtk.virus_info - suvtk 0.1.6.post3</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=acfd86a5" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=580074bf" />
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>suvtk.virus_info - suvtk 0.2.0</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -164,7 +165,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">suvtk 0.1.6.post3</div></a>
+      <a href="../../index.html"><div class="brand">suvtk 0.2.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -253,7 +254,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for suvtk.virus_info</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">virus_info.py</span>
 <span class="sd">=============</span>
 
@@ -273,66 +274,66 @@
 
 <span class="sd">virus_info(taxonomy, database, output_path)</span>
 <span class="sd">    Main command to analyze segmented viruses and generate genome type information.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="c1"># TODO: Rename to genome_info?</span>
-<span class="kn">import</span> <span class="nn">importlib.resources</span>
-<span class="kn">import</span> <span class="nn">os</span>
-<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">importlib.resources</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
-<span class="kn">import</span> <span class="nn">rich_click</span> <span class="k">as</span> <span class="nn">click</span>
-<span class="kn">import</span> <span class="nn">taxopy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">rich_click</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">click</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">taxopy</span>
 
-<span class="kn">from</span> <span class="nn">suvtk</span> <span class="kn">import</span> <span class="n">utils</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">suvtk</span><span class="w"> </span><span class="kn">import</span> <span class="n">utils</span>
 
 
 <div class="viewcode-block" id="load_segment_db">
 <a class="viewcode-back" href="../../source/suvtk.html#suvtk.virus_info.load_segment_db">[docs]</a>
-<span class="k">def</span> <span class="nf">load_segment_db</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_segment_db</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Load the segmented viruses database.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    pandas.DataFrame</span>
 <span class="sd">        Data frame with the segmented viruses database.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">with</span> <span class="p">(</span>
-        <span class="n">importlib</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s2">&quot;suvtk.data&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">&quot;segmented_viruses.tsv&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span>
+        <span class="n">importlib</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s2">"suvtk.data"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"segmented_viruses.tsv"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span>
     <span class="p">):</span>
-        <span class="n">db</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">safe_read_csv</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">db</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">db</span></div>
 
 
 
 <div class="viewcode-block" id="load_genome_type_db">
 <a class="viewcode-back" href="../../source/suvtk.html#suvtk.virus_info.load_genome_type_db">[docs]</a>
-<span class="k">def</span> <span class="nf">load_genome_type_db</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_genome_type_db</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Load the genome structure database.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    pandas.DataFrame</span>
 <span class="sd">        Data frame with the genome structure database.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">with</span> <span class="p">(</span>
-        <span class="n">importlib</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s2">&quot;suvtk.data&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">&quot;genome_types.tsv&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span>
+        <span class="n">importlib</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s2">"suvtk.data"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"genome_types.tsv"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span>
     <span class="p">):</span>
-        <span class="n">db</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">safe_read_csv</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">db</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">db</span></div>
 
 
 
 <div class="viewcode-block" id="run_segment_info">
 <a class="viewcode-back" href="../../source/suvtk.html#suvtk.virus_info.run_segment_info">[docs]</a>
-<span class="k">def</span> <span class="nf">run_segment_info</span><span class="p">(</span><span class="n">tax_df</span><span class="p">,</span> <span class="n">database</span><span class="p">,</span> <span class="n">output_path</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_segment_info</span><span class="p">(</span><span class="n">tax_df</span><span class="p">,</span> <span class="n">database</span><span class="p">,</span> <span class="n">output_path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Process the taxonomy file to get segmented virus and genome type info.</span>
 
 <span class="sd">    Parameters</span>
@@ -347,7 +348,7 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    None</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Load segmented viruses and genome structure databases.</span>
     <span class="n">segment_db</span> <span class="o">=</span> <span class="n">load_segment_db</span><span class="p">()</span>
@@ -355,8 +356,8 @@
 
     <span class="c1"># Load taxonomy database from the given database path.</span>
     <span class="n">taxdb</span> <span class="o">=</span> <span class="n">taxopy</span><span class="o">.</span><span class="n">TaxDb</span><span class="p">(</span>
-        <span class="n">nodes_dmp</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="s2">&quot;nodes.dmp&quot;</span><span class="p">),</span>
-        <span class="n">names_dmp</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="s2">&quot;names.dmp&quot;</span><span class="p">),</span>
+        <span class="n">nodes_dmp</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="s2">"nodes.dmp"</span><span class="p">),</span>
+        <span class="n">names_dmp</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="s2">"names.dmp"</span><span class="p">),</span>
     <span class="p">)</span>
 
     <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># For segmented virus details from segment_db</span>
@@ -364,31 +365,31 @@
     <span class="n">segmented</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># Flag to trigger extra messages</span>
 
     <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">tax_df</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
-        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;taxonomy&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;unclassified viruses&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"taxonomy"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"unclassified viruses"</span><span class="p">:</span>
             <span class="n">gt_results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;contig&quot;</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;contig&quot;</span><span class="p">],</span>
-                    <span class="s2">&quot;pred_genome_type&quot;</span><span class="p">:</span> <span class="s2">&quot;uncharacterized&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;pred_genome_struc&quot;</span><span class="p">:</span> <span class="s2">&quot;undetermined&quot;</span><span class="p">,</span>
+                    <span class="s2">"contig"</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">"contig"</span><span class="p">],</span>
+                    <span class="s2">"pred_genome_type"</span><span class="p">:</span> <span class="s2">"uncharacterized"</span><span class="p">,</span>
+                    <span class="s2">"pred_genome_struc"</span><span class="p">:</span> <span class="s2">"undetermined"</span><span class="p">,</span>
                 <span class="p">}</span>
             <span class="p">)</span>
             <span class="k">continue</span>
 
-        <span class="c1"># Remove trailing &quot; sp.&quot; before lookup.</span>
-        <span class="n">tax</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;taxonomy&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="s2">&quot; sp.&quot;</span><span class="p">)</span>
+        <span class="c1"># Remove trailing " sp." before lookup.</span>
+        <span class="n">tax</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"taxonomy"</span><span class="p">]</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="s2">" sp."</span><span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">taxid</span> <span class="o">=</span> <span class="n">taxopy</span><span class="o">.</span><span class="n">taxid_from_name</span><span class="p">(</span><span class="n">tax</span><span class="p">,</span> <span class="n">taxdb</span><span class="p">)</span>
             <span class="n">lineage</span> <span class="o">=</span> <span class="n">taxopy</span><span class="o">.</span><span class="n">Taxon</span><span class="p">(</span><span class="n">taxid</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">taxdb</span><span class="p">)</span><span class="o">.</span><span class="n">name_lineage</span>
         <span class="k">except</span> <span class="ne">IndexError</span><span class="p">:</span>
             <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Warning: &#39;</span><span class="si">{</span><span class="n">tax</span><span class="si">}</span><span class="s2">&#39; is not part of the official ICTV taxonomy. &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;Genome type and structure cannot be accessed for </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;contig&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">.&quot;</span>
+                <span class="sa">f</span><span class="s2">"Warning: '</span><span class="si">{</span><span class="n">tax</span><span class="si">}</span><span class="s2">' is not part of the official ICTV taxonomy. "</span>
+                <span class="sa">f</span><span class="s2">"Genome type and structure cannot be accessed for </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'contig'</span><span class="p">]</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
             <span class="n">gt_results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;contig&quot;</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;contig&quot;</span><span class="p">],</span>
-                    <span class="s2">&quot;pred_genome_type&quot;</span><span class="p">:</span> <span class="s2">&quot;uncharacterized&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;pred_genome_struc&quot;</span><span class="p">:</span> <span class="s2">&quot;undetermined&quot;</span><span class="p">,</span>
+                    <span class="s2">"contig"</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">"contig"</span><span class="p">],</span>
+                    <span class="s2">"pred_genome_type"</span><span class="p">:</span> <span class="s2">"uncharacterized"</span><span class="p">,</span>
+                    <span class="s2">"pred_genome_struc"</span><span class="p">:</span> <span class="s2">"undetermined"</span><span class="p">,</span>
                 <span class="p">}</span>
             <span class="p">)</span>
             <span class="k">continue</span>
@@ -398,32 +399,32 @@
 
         <span class="c1"># Loop once over the lineage to get both records.</span>
         <span class="k">for</span> <span class="n">taxa</span> <span class="ow">in</span> <span class="n">lineage</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">segment_record</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">taxa</span> <span class="ow">in</span> <span class="n">segment_db</span><span class="p">[</span><span class="s2">&quot;taxon&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">segment_record</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">taxa</span> <span class="ow">in</span> <span class="n">segment_db</span><span class="p">[</span><span class="s2">"taxon"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">:</span>
                 <span class="n">segment_record</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="n">segment_db</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">segment_db</span><span class="p">[</span><span class="s2">&quot;taxon&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">taxa</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+                    <span class="n">segment_db</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">segment_db</span><span class="p">[</span><span class="s2">"taxon"</span><span class="p">]</span> <span class="o">==</span> <span class="n">taxa</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
                 <span class="p">)</span>
-                <span class="n">record</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;contig&quot;</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;contig&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">segment_record</span><span class="p">}</span>
+                <span class="n">record</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"contig"</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">"contig"</span><span class="p">],</span> <span class="o">**</span><span class="n">segment_record</span><span class="p">}</span>
                 <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
-                <span class="k">if</span> <span class="nb">float</span><span class="p">(</span><span class="n">segment_record</span><span class="p">[</span><span class="s2">&quot;segmented_fraction&quot;</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mi">25</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">float</span><span class="p">(</span><span class="n">segment_record</span><span class="p">[</span><span class="s2">"segmented_fraction"</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mi">25</span><span class="p">:</span>
                     <span class="n">segmented</span> <span class="o">=</span> <span class="kc">True</span>
                     <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;contig&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> is part of the </span><span class="si">{</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">&#39;taxon&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">&#39;rank&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">, &quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">&#39;segmented_fraction&#39;</span><span class="p">])</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">% are segmented viruses.&quot;</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'contig'</span><span class="p">]</span><span class="si">}</span><span class="s2"> is part of the </span><span class="si">{</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">'taxon'</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">'rank'</span><span class="p">]</span><span class="si">}</span><span class="s2">, "</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">'segmented_fraction'</span><span class="p">])</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">% are segmented viruses."</span>
                     <span class="p">)</span>
-                    <span class="k">if</span> <span class="n">segment_record</span><span class="p">[</span><span class="s2">&quot;min_segment&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">segment_record</span><span class="p">[</span><span class="s2">&quot;max_segment&quot;</span><span class="p">]:</span>
+                    <span class="k">if</span> <span class="n">segment_record</span><span class="p">[</span><span class="s2">"min_segment"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">segment_record</span><span class="p">[</span><span class="s2">"max_segment"</span><span class="p">]:</span>
                         <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span>
-                            <span class="sa">f</span><span class="s2">&quot;Most viruses of </span><span class="si">{</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">&#39;taxon&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> have &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">&#39;majority_segment&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> segments, but it may vary between &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">&#39;min_segment&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">&#39;max_segment&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">.&quot;</span>
+                            <span class="sa">f</span><span class="s2">"Most viruses of </span><span class="si">{</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">'taxon'</span><span class="p">]</span><span class="si">}</span><span class="s2"> have "</span>
+                            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">'majority_segment'</span><span class="p">]</span><span class="si">}</span><span class="s2"> segments, but it may vary between "</span>
+                            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">'min_segment'</span><span class="p">]</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">'max_segment'</span><span class="p">]</span><span class="si">}</span><span class="s2">."</span>
                         <span class="p">)</span>
                     <span class="k">else</span><span class="p">:</span>
                         <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span>
-                            <span class="sa">f</span><span class="s2">&quot;The segmented viruses of </span><span class="si">{</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">&#39;taxon&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> have &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">&#39;majority_segment&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> segments.&quot;</span>
+                            <span class="sa">f</span><span class="s2">"The segmented viruses of </span><span class="si">{</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">'taxon'</span><span class="p">]</span><span class="si">}</span><span class="s2"> have "</span>
+                            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">segment_record</span><span class="p">[</span><span class="s1">'majority_segment'</span><span class="p">]</span><span class="si">}</span><span class="s2"> segments."</span>
                         <span class="p">)</span>
-            <span class="k">if</span> <span class="n">genome_type_record</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">taxa</span> <span class="ow">in</span> <span class="n">genome_type_db</span><span class="p">[</span><span class="s2">&quot;taxon&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">genome_type_record</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">taxa</span> <span class="ow">in</span> <span class="n">genome_type_db</span><span class="p">[</span><span class="s2">"taxon"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">:</span>
                 <span class="n">genome_type_record</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="n">genome_type_db</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">genome_type_db</span><span class="p">[</span><span class="s2">&quot;taxon&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">taxa</span><span class="p">]</span>
+                    <span class="n">genome_type_db</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">genome_type_db</span><span class="p">[</span><span class="s2">"taxon"</span><span class="p">]</span> <span class="o">==</span> <span class="n">taxa</span><span class="p">]</span>
                     <span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
                     <span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
                 <span class="p">)</span>
@@ -433,96 +434,96 @@
 
         <span class="k">if</span> <span class="n">segment_record</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="n">seg_frac</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">segment_record</span><span class="p">[</span><span class="s2">&quot;segmented_fraction&quot;</span><span class="p">])</span>
+                <span class="n">seg_frac</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">segment_record</span><span class="p">[</span><span class="s2">"segmented_fraction"</span><span class="p">])</span>
             <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
                 <span class="n">seg_frac</span> <span class="o">=</span> <span class="mf">0.0</span>
             <span class="k">if</span> <span class="n">seg_frac</span> <span class="o">==</span> <span class="mi">100</span><span class="p">:</span>
-                <span class="n">pred_struc</span> <span class="o">=</span> <span class="s2">&quot;segmented&quot;</span>
+                <span class="n">pred_struc</span> <span class="o">=</span> <span class="s2">"segmented"</span>
             <span class="k">elif</span> <span class="n">seg_frac</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="n">pred_struc</span> <span class="o">=</span> <span class="s2">&quot;undetermined&quot;</span>
+                <span class="n">pred_struc</span> <span class="o">=</span> <span class="s2">"undetermined"</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">pred_struc</span> <span class="o">=</span> <span class="s2">&quot;non-segmented&quot;</span>
+                <span class="n">pred_struc</span> <span class="o">=</span> <span class="s2">"non-segmented"</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">pred_struc</span> <span class="o">=</span> <span class="s2">&quot;non-segmented&quot;</span>
+            <span class="n">pred_struc</span> <span class="o">=</span> <span class="s2">"non-segmented"</span>
 
         <span class="k">if</span> <span class="n">genome_type_record</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">genome_type_record</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;taxon&quot;</span><span class="p">)</span>
-            <span class="n">genome_type_record</span><span class="p">[</span><span class="s2">&quot;contig&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;contig&quot;</span><span class="p">]</span>
-            <span class="n">genome_type_record</span><span class="p">[</span><span class="s2">&quot;pred_genome_struc&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pred_struc</span>
+            <span class="n">genome_type_record</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"taxon"</span><span class="p">)</span>
+            <span class="n">genome_type_record</span><span class="p">[</span><span class="s2">"contig"</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"contig"</span><span class="p">]</span>
+            <span class="n">genome_type_record</span><span class="p">[</span><span class="s2">"pred_genome_struc"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pred_struc</span>
             <span class="n">gt_results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">genome_type_record</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">gt_results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;contig&quot;</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;contig&quot;</span><span class="p">],</span>
-                    <span class="s2">&quot;pred_genome_type&quot;</span><span class="p">:</span> <span class="s2">&quot;uncharacterized&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;pred_genome_struc&quot;</span><span class="p">:</span> <span class="s2">&quot;undetermined&quot;</span><span class="p">,</span>
+                    <span class="s2">"contig"</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">"contig"</span><span class="p">],</span>
+                    <span class="s2">"pred_genome_type"</span><span class="p">:</span> <span class="s2">"uncharacterized"</span><span class="p">,</span>
+                    <span class="s2">"pred_genome_struc"</span><span class="p">:</span> <span class="s2">"undetermined"</span><span class="p">,</span>
                 <span class="p">}</span>
             <span class="p">)</span>
 
     <span class="n">genome_type_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">gt_results</span><span class="p">)[</span>
-        <span class="p">[</span><span class="s2">&quot;contig&quot;</span><span class="p">,</span> <span class="s2">&quot;pred_genome_type&quot;</span><span class="p">,</span> <span class="s2">&quot;pred_genome_struc&quot;</span><span class="p">]</span>
+        <span class="p">[</span><span class="s2">"contig"</span><span class="p">,</span> <span class="s2">"pred_genome_type"</span><span class="p">,</span> <span class="s2">"pred_genome_struc"</span><span class="p">]</span>
     <span class="p">]</span>
     <span class="n">genome_type_df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">&quot;miuvig_taxonomy.tsv&quot;</span><span class="p">),</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">"miuvig_taxonomy.tsv"</span><span class="p">),</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
     <span class="p">)</span>
 
     <span class="k">if</span> <span class="n">segmented</span><span class="p">:</span>
-        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">You might want to check your data for missing segments.&quot;</span><span class="p">)</span>
+        <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">You might want to check your data for missing segments."</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">results</span><span class="p">:</span>
         <span class="n">segmented_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">results</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span>
-            <span class="n">by</span><span class="o">=</span><span class="s2">&quot;segmented_fraction&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span>
+            <span class="n">by</span><span class="o">=</span><span class="s2">"segmented_fraction"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span>
         <span class="p">)</span>
         <span class="n">segmented_df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
-            <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">&quot;segmented_viruses_info.tsv&quot;</span><span class="p">),</span>
-            <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="s2">"segmented_viruses_info.tsv"</span><span class="p">),</span>
+            <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span>
             <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span>
-            <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Contig information on segmented viruses written to &#39;segmented_viruses_info.tsv&#39;.&quot;</span>
+            <span class="s2">"</span><span class="se">\n</span><span class="s2">Contig information on segmented viruses written to 'segmented_viruses_info.tsv'."</span>
         <span class="p">)</span></div>
 
 
 
 <span class="nd">@click</span><span class="o">.</span><span class="n">command</span><span class="p">(</span>
-    <span class="n">short_help</span><span class="o">=</span><span class="s2">&quot;Get information on possible segmented viruses based on their taxonomy.&quot;</span>
+    <span class="n">short_help</span><span class="o">=</span><span class="s2">"Get information on possible segmented viruses based on their taxonomy."</span>
 <span class="p">)</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;--taxonomy&quot;</span><span class="p">,</span>
+    <span class="s2">"--taxonomy"</span><span class="p">,</span>
     <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Taxonomy file.&quot;</span><span class="p">,</span>
+    <span class="n">help</span><span class="o">=</span><span class="s2">"Taxonomy file."</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;-d&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;--database&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;database&quot;</span><span class="p">,</span>
+    <span class="s2">"-d"</span><span class="p">,</span>
+    <span class="s2">"--database"</span><span class="p">,</span>
+    <span class="s2">"database"</span><span class="p">,</span>
     <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;The suvtk database path.&quot;</span><span class="p">,</span>
+    <span class="n">help</span><span class="o">=</span><span class="s2">"The suvtk database path."</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;-o&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;--output&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;output_path&quot;</span><span class="p">,</span>
+    <span class="s2">"-o"</span><span class="p">,</span>
+    <span class="s2">"--output"</span><span class="p">,</span>
+    <span class="s2">"output_path"</span><span class="p">,</span>
     <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
-    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Output directory&quot;</span><span class="p">,</span>
+    <span class="n">help</span><span class="o">=</span><span class="s2">"Output directory"</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="k">def</span> <span class="nf">virus_info</span><span class="p">(</span><span class="n">taxonomy</span><span class="p">,</span> <span class="n">database</span><span class="p">,</span> <span class="n">output_path</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">virus_info</span><span class="p">(</span><span class="n">taxonomy</span><span class="p">,</span> <span class="n">database</span><span class="p">,</span> <span class="n">output_path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    This command provides info on potentially segmented viruses based on the taxonomy and also outputs a file with the genome type and genome structure for the MIUVIG structured comment.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">output_path</span><span class="p">):</span>
         <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Warning: Output directory &#39;</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">&#39; already exists and will be overwritten.&quot;</span>
+            <span class="sa">f</span><span class="s2">"Warning: Output directory '</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">' already exists and will be overwritten."</span>
         <span class="p">)</span>
     <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-    <span class="n">tax_df</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">safe_read_csv</span><span class="p">(</span><span class="n">taxonomy</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">tax_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">taxonomy</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">run_segment_info</span><span class="p">(</span><span class="n">tax_df</span><span class="p">,</span> <span class="n">database</span><span class="p">,</span> <span class="n">output_path</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">virus_info</span><span class="p">()</span>
 </pre></div>
         </article>
@@ -563,12 +564,12 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=ac95100c"></script>
-    <script src="../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../../_static/documentation_options.js?v=95e61db4"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     </body>
 </html>

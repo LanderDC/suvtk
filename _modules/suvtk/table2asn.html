@@ -6,12 +6,13 @@
         <link rel="prefetch" href="../../_static/logo_light.svg" as="image">
         <link rel="prefetch" href="../../_static/logo_dark.svg" as="image">
 
-    <!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
-        <title>suvtk.table2asn - suvtk 0.1.6.post3</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=acfd86a5" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=580074bf" />
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>suvtk.table2asn - suvtk 0.2.0</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -164,7 +165,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">suvtk 0.1.6.post3</div></a>
+      <a href="../../index.html"><div class="brand">suvtk 0.2.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -253,7 +254,7 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for suvtk.table2asn</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">table2asn.py</span>
 <span class="sd">============</span>
 
@@ -267,22 +268,23 @@
 
 <span class="sd">table2asn(input, output, src_file, features, template, comments)</span>
 <span class="sd">    Main command to generate a .sqn file for GenBank submission.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="c1"># TODO: add date correction option</span>
 <span class="c1"># TODO: check/display stats file for errors (https://www.ncbi.nlm.nih.gov/genbank/validation/#BioSourceMissing) -&gt; OKish</span>
 <span class="c1"># TODO: add missing required miuvig params from src file? -&gt; comments.py?:  env_broad_scale, env_local_scale, env_medium, investigation_type, project_name, seq_meth</span>
 <span class="c1"># TODO: add option to make genbank file -&gt; made by default</span>
 <span class="c1"># TODO: add check for required columns (src, comments)</span>
-<span class="kn">import</span> <span class="nn">rich_click</span> <span class="k">as</span> <span class="nn">click</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">rich_click</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">click</span>
 
-<span class="kn">from</span> <span class="nn">suvtk</span> <span class="kn">import</span> <span class="n">utils</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">suvtk</span><span class="w"> </span><span class="kn">import</span> <span class="n">utils</span>
 
 
 <div class="viewcode-block" id="process_comments">
 <a class="viewcode-back" href="../../source/suvtk.html#suvtk.table2asn.process_comments">[docs]</a>
-<span class="k">def</span> <span class="nf">process_comments</span><span class="p">(</span><span class="n">src_file</span><span class="p">,</span> <span class="n">comments_file</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">process_comments</span><span class="p">(</span><span class="n">src_file</span><span class="p">,</span> <span class="n">comments_file</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Processes comments by updating the comments file based on the source file.</span>
 
 <span class="sd">    For each group of isolates, it updates the comments file with:</span>
@@ -291,7 +293,7 @@
 <span class="sd">    - If duplicates exist, it updates:</span>
 <span class="sd">        - The count of isolates.</span>
 <span class="sd">        - The majority predicted genome type (taken from the comments file).</span>
-<span class="sd">        - Sets the predicted genome structure to &quot;segmented&quot;.</span>
+<span class="sd">        - Sets the predicted genome structure to "segmented".</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -303,32 +305,32 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    None</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="s2">&quot;Reading source and comments files...&quot;</span><span class="p">)</span>
-    <span class="n">src_df</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">safe_read_csv</span><span class="p">(</span><span class="n">src_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="n">comments_df</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">safe_read_csv</span><span class="p">(</span><span class="n">comments_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="s2">"Reading source and comments files..."</span><span class="p">)</span>
+    <span class="n">src_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">src_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">comments_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">comments_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
 
-    <span class="c1"># Insert extra columns into comments_df after the first column &#39;StructuredCommentPrefix&#39;</span>
-    <span class="n">prefix_col</span> <span class="o">=</span> <span class="s2">&quot;StructuredCommentPrefix&quot;</span>
+    <span class="c1"># Insert extra columns into comments_df after the first column 'StructuredCommentPrefix'</span>
+    <span class="n">prefix_col</span> <span class="o">=</span> <span class="s2">"StructuredCommentPrefix"</span>
     <span class="k">if</span> <span class="n">prefix_col</span> <span class="ow">in</span> <span class="n">comments_df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
         <span class="c1"># Find the first occurrence of the prefix column</span>
         <span class="n">first_index</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">comments_df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">prefix_col</span><span class="p">)</span>
-        <span class="n">cols_to_add</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;collection_date&quot;</span><span class="p">,</span> <span class="s2">&quot;geo_loc_name&quot;</span><span class="p">,</span> <span class="s2">&quot;lat_lon&quot;</span><span class="p">]</span>
+        <span class="n">cols_to_add</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"collection_date"</span><span class="p">,</span> <span class="s2">"geo_loc_name"</span><span class="p">,</span> <span class="s2">"lat_lon"</span><span class="p">]</span>
         <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">cols_to_add</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">col</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">comments_df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
                 <span class="n">first_index</span> <span class="o">+=</span> <span class="mi">1</span>
-                <span class="n">comments_df</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">first_index</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
-                <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Inserted column &#39;</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">&#39; after the first &#39;</span><span class="si">{</span><span class="n">prefix_col</span><span class="si">}</span><span class="s2">&#39;.&quot;</span><span class="p">)</span>
+                <span class="n">comments_df</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">first_index</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+                <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Inserted column '</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">' after the first '</span><span class="si">{</span><span class="n">prefix_col</span><span class="si">}</span><span class="s2">'."</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Warning: &#39;</span><span class="si">{</span><span class="n">prefix_col</span><span class="si">}</span><span class="s2">&#39; not found in comments file. Extra columns will be appended.&quot;</span>
+            <span class="sa">f</span><span class="s2">"Warning: '</span><span class="si">{</span><span class="n">prefix_col</span><span class="si">}</span><span class="s2">' not found in comments file. Extra columns will be appended."</span>
         <span class="p">)</span>
-        <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;collection_date&quot;</span><span class="p">,</span> <span class="s2">&quot;geo_loc_name&quot;</span><span class="p">,</span> <span class="s2">&quot;lat_lon&quot;</span><span class="p">]:</span>
+        <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"collection_date"</span><span class="p">,</span> <span class="s2">"geo_loc_name"</span><span class="p">,</span> <span class="s2">"lat_lon"</span><span class="p">]:</span>
             <span class="k">if</span> <span class="n">col</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">comments_df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-                <span class="n">comments_df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+                <span class="n">comments_df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="s2">""</span>
 
-    <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="s2">&quot;Grouping source file by &#39;Isolate&#39;...&quot;</span><span class="p">)</span>
-    <span class="n">isolate_groups</span> <span class="o">=</span> <span class="n">src_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;Isolate&quot;</span><span class="p">)</span>
+    <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="s2">"Grouping source file by 'Isolate'..."</span><span class="p">)</span>
+    <span class="n">isolate_groups</span> <span class="o">=</span> <span class="n">src_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"Isolate"</span><span class="p">)</span>
     <span class="n">total_groups</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">isolate_groups</span><span class="p">)</span>
     <span class="n">processed_groups</span> <span class="o">=</span> <span class="mi">0</span>
 
@@ -336,154 +338,153 @@
         <span class="n">processed_groups</span> <span class="o">+=</span> <span class="mi">1</span>
 
         <span class="c1"># Get extra data from the first row of the group</span>
-        <span class="n">collection_date</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;Collection_date&quot;</span><span class="p">]</span>
-        <span class="n">geo_loc_name</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;geo_loc_name&quot;</span><span class="p">]</span>
-        <span class="n">lat_lon</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;Lat_Lon&quot;</span><span class="p">]</span>
+        <span class="n">collection_date</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"Collection_date"</span><span class="p">]</span>
+        <span class="n">geo_loc_name</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"geo_loc_name"</span><span class="p">]</span>
+        <span class="n">lat_lon</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"Lat_Lon"</span><span class="p">]</span>
 
         <span class="c1"># Get the list of Sequence_IDs for the group</span>
-        <span class="n">seqids</span> <span class="o">=</span> <span class="n">group</span><span class="p">[</span><span class="s2">&quot;Sequence_ID&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+        <span class="n">seqids</span> <span class="o">=</span> <span class="n">group</span><span class="p">[</span><span class="s2">"Sequence_ID"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 
         <span class="c1"># Update extra fields for each Sequence_ID in this group</span>
         <span class="k">for</span> <span class="n">seqid</span> <span class="ow">in</span> <span class="n">seqids</span><span class="p">:</span>
-            <span class="n">comments_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comments_df</span><span class="p">[</span><span class="s2">&quot;Sequence_ID&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">seqid</span><span class="p">,</span> <span class="s2">&quot;collection_date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">comments_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comments_df</span><span class="p">[</span><span class="s2">"Sequence_ID"</span><span class="p">]</span> <span class="o">==</span> <span class="n">seqid</span><span class="p">,</span> <span class="s2">"collection_date"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
                 <span class="n">collection_date</span>
             <span class="p">)</span>
-            <span class="n">comments_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comments_df</span><span class="p">[</span><span class="s2">&quot;Sequence_ID&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">seqid</span><span class="p">,</span> <span class="s2">&quot;geo_loc_name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">comments_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comments_df</span><span class="p">[</span><span class="s2">"Sequence_ID"</span><span class="p">]</span> <span class="o">==</span> <span class="n">seqid</span><span class="p">,</span> <span class="s2">"geo_loc_name"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
                 <span class="n">geo_loc_name</span>
             <span class="p">)</span>
-            <span class="n">comments_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comments_df</span><span class="p">[</span><span class="s2">&quot;Sequence_ID&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">seqid</span><span class="p">,</span> <span class="s2">&quot;lat_lon&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">lat_lon</span>
+            <span class="n">comments_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comments_df</span><span class="p">[</span><span class="s2">"Sequence_ID"</span><span class="p">]</span> <span class="o">==</span> <span class="n">seqid</span><span class="p">,</span> <span class="s2">"lat_lon"</span><span class="p">]</span> <span class="o">=</span> <span class="n">lat_lon</span>
 
         <span class="c1"># If more than one entry exists for this isolate, update duplicate-related fields</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
             <span class="n">isolate_count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
-            <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Found </span><span class="si">{</span><span class="n">isolate_count</span><span class="si">}</span><span class="s2"> entries for isolate &#39;</span><span class="si">{</span><span class="n">isolate</span><span class="si">}</span><span class="s2">&#39;.&quot;</span><span class="p">)</span>
+            <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Found </span><span class="si">{</span><span class="n">isolate_count</span><span class="si">}</span><span class="s2"> entries for isolate '</span><span class="si">{</span><span class="n">isolate</span><span class="si">}</span><span class="s2">'."</span><span class="p">)</span>
 
             <span class="c1"># Compute the majority pred_genome_type from the corresponding rows in comments_df</span>
-            <span class="n">subset_comments</span> <span class="o">=</span> <span class="n">comments_df</span><span class="p">[</span><span class="n">comments_df</span><span class="p">[</span><span class="s2">&quot;Sequence_ID&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">seqids</span><span class="p">)]</span>
+            <span class="n">subset_comments</span> <span class="o">=</span> <span class="n">comments_df</span><span class="p">[</span><span class="n">comments_df</span><span class="p">[</span><span class="s2">"Sequence_ID"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">seqids</span><span class="p">)]</span>
             <span class="k">if</span> <span class="p">(</span>
                 <span class="ow">not</span> <span class="n">subset_comments</span><span class="o">.</span><span class="n">empty</span>
-                <span class="ow">and</span> <span class="s2">&quot;pred_genome_type&quot;</span> <span class="ow">in</span> <span class="n">subset_comments</span><span class="o">.</span><span class="n">columns</span>
+                <span class="ow">and</span> <span class="s2">"pred_genome_type"</span> <span class="ow">in</span> <span class="n">subset_comments</span><span class="o">.</span><span class="n">columns</span>
             <span class="p">):</span>
-                <span class="n">majority_genome_type</span> <span class="o">=</span> <span class="n">subset_comments</span><span class="p">[</span><span class="s2">&quot;pred_genome_type&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">mode</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="n">majority_genome_type</span> <span class="o">=</span> <span class="n">subset_comments</span><span class="p">[</span><span class="s2">"pred_genome_type"</span><span class="p">]</span><span class="o">.</span><span class="n">mode</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
                 <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;  Majority &#39;pred_genome_type&#39; for isolate &#39;</span><span class="si">{</span><span class="n">isolate</span><span class="si">}</span><span class="s2">&#39; is &#39;</span><span class="si">{</span><span class="n">majority_genome_type</span><span class="si">}</span><span class="s2">&#39;.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"  Majority 'pred_genome_type' for isolate '</span><span class="si">{</span><span class="n">isolate</span><span class="si">}</span><span class="s2">' is '</span><span class="si">{</span><span class="n">majority_genome_type</span><span class="si">}</span><span class="s2">'."</span>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">majority_genome_type</span> <span class="o">=</span> <span class="s2">&quot;uncharacterized&quot;</span>
+                <span class="n">majority_genome_type</span> <span class="o">=</span> <span class="s2">"uncharacterized"</span>
                 <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;  No &#39;pred_genome_type&#39; found for isolate &#39;</span><span class="si">{</span><span class="n">isolate</span><span class="si">}</span><span class="s2">&#39; in comments.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"  No 'pred_genome_type' found for isolate '</span><span class="si">{</span><span class="n">isolate</span><span class="si">}</span><span class="s2">' in comments."</span>
                 <span class="p">)</span>
 
             <span class="c1"># Update additional fields for each Sequence_ID in this group</span>
             <span class="k">for</span> <span class="n">seqid</span> <span class="ow">in</span> <span class="n">seqids</span><span class="p">:</span>
                 <span class="n">comments_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-                    <span class="n">comments_df</span><span class="p">[</span><span class="s2">&quot;Sequence_ID&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">seqid</span><span class="p">,</span> <span class="s2">&quot;number_contig&quot;</span>
+                    <span class="n">comments_df</span><span class="p">[</span><span class="s2">"Sequence_ID"</span><span class="p">]</span> <span class="o">==</span> <span class="n">seqid</span><span class="p">,</span> <span class="s2">"number_contig"</span>
                 <span class="p">]</span> <span class="o">=</span> <span class="n">isolate_count</span>
                 <span class="n">comments_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-                    <span class="n">comments_df</span><span class="p">[</span><span class="s2">&quot;Sequence_ID&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">seqid</span><span class="p">,</span> <span class="s2">&quot;pred_genome_type&quot;</span>
+                    <span class="n">comments_df</span><span class="p">[</span><span class="s2">"Sequence_ID"</span><span class="p">]</span> <span class="o">==</span> <span class="n">seqid</span><span class="p">,</span> <span class="s2">"pred_genome_type"</span>
                 <span class="p">]</span> <span class="o">=</span> <span class="n">majority_genome_type</span>
                 <span class="n">comments_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-                    <span class="n">comments_df</span><span class="p">[</span><span class="s2">&quot;Sequence_ID&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">seqid</span><span class="p">,</span> <span class="s2">&quot;pred_genome_struc&quot;</span>
-                <span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;segmented&quot;</span>
+                    <span class="n">comments_df</span><span class="p">[</span><span class="s2">"Sequence_ID"</span><span class="p">]</span> <span class="o">==</span> <span class="n">seqid</span><span class="p">,</span> <span class="s2">"pred_genome_struc"</span>
+                <span class="p">]</span> <span class="o">=</span> <span class="s2">"segmented"</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">isolate_count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">seqid</span> <span class="ow">in</span> <span class="n">seqids</span><span class="p">:</span>
                 <span class="n">comments_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-                    <span class="n">comments_df</span><span class="p">[</span><span class="s2">&quot;Sequence_ID&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">seqid</span><span class="p">,</span> <span class="s2">&quot;number_contig&quot;</span>
+                    <span class="n">comments_df</span><span class="p">[</span><span class="s2">"Sequence_ID"</span><span class="p">]</span> <span class="o">==</span> <span class="n">seqid</span><span class="p">,</span> <span class="s2">"number_contig"</span>
                 <span class="p">]</span> <span class="o">=</span> <span class="n">isolate_count</span>
 
     <span class="c1"># Rename the duplicate StructuredCommentPrefix column if needed</span>
-    <span class="n">comments_df</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
+    <span class="n">comments_df</span> <span class="o">=</span> <span class="n">comments_df</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
         <span class="n">columns</span><span class="o">=</span><span class="p">{</span>
-            <span class="s2">&quot;StructuredCommentPrefix.1&quot;</span><span class="p">:</span> <span class="s2">&quot;StructuredCommentPrefix&quot;</span><span class="p">,</span>
-        <span class="p">},</span>
-        <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="s2">"StructuredCommentPrefix.1"</span><span class="p">:</span> <span class="s2">"StructuredCommentPrefix"</span><span class="p">,</span>
+        <span class="p">}</span>
     <span class="p">)</span>
-    <span class="n">comments_df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">comments_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="s2">&quot;Comments file updated and saved.&quot;</span><span class="p">)</span></div>
+    <span class="n">comments_df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">comments_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="s2">"Comments file updated and saved."</span><span class="p">)</span></div>
 
 
 
-<span class="nd">@click</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">short_help</span><span class="o">=</span><span class="s2">&quot;Generate .sqn submission for Genbank.&quot;</span><span class="p">)</span>
+<span class="nd">@click</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="n">short_help</span><span class="o">=</span><span class="s2">"Generate .sqn submission for Genbank."</span><span class="p">)</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;-i&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;--input&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;input&quot;</span><span class="p">,</span>
+    <span class="s2">"-i"</span><span class="p">,</span>
+    <span class="s2">"--input"</span><span class="p">,</span>
+    <span class="s2">"input"</span><span class="p">,</span>
     <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Input fasta file&quot;</span><span class="p">,</span>
+    <span class="n">help</span><span class="o">=</span><span class="s2">"Input fasta file"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;-o&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;--output&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;output&quot;</span><span class="p">,</span>
+    <span class="s2">"-o"</span><span class="p">,</span>
+    <span class="s2">"--output"</span><span class="p">,</span>
+    <span class="s2">"output"</span><span class="p">,</span>
     <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
-    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Output prefix&quot;</span><span class="p">,</span>
+    <span class="n">help</span><span class="o">=</span><span class="s2">"Output prefix"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;-s&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;--src-file&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;src_file&quot;</span><span class="p">,</span>
+    <span class="s2">"-s"</span><span class="p">,</span>
+    <span class="s2">"--src-file"</span><span class="p">,</span>
+    <span class="s2">"src_file"</span><span class="p">,</span>
     <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;File with Source modifiers (.src).&quot;</span><span class="p">,</span>
+    <span class="n">help</span><span class="o">=</span><span class="s2">"File with Source modifiers (.src)."</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;-f&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;--features&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;features&quot;</span><span class="p">,</span>
+    <span class="s2">"-f"</span><span class="p">,</span>
+    <span class="s2">"--features"</span><span class="p">,</span>
+    <span class="s2">"features"</span><span class="p">,</span>
     <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Feature table file (.tbl).&quot;</span><span class="p">,</span>
+    <span class="n">help</span><span class="o">=</span><span class="s2">"Feature table file (.tbl)."</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;-t&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;--template&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;template&quot;</span><span class="p">,</span>
+    <span class="s2">"-t"</span><span class="p">,</span>
+    <span class="s2">"--template"</span><span class="p">,</span>
+    <span class="s2">"template"</span><span class="p">,</span>
     <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Template file with author information (.sbt). See https://submit.ncbi.nlm.nih.gov/genbank/template/submission/&quot;</span><span class="p">,</span>
+    <span class="n">help</span><span class="o">=</span><span class="s2">"Template file with author information (.sbt). See https://submit.ncbi.nlm.nih.gov/genbank/template/submission/"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span>
-    <span class="s2">&quot;-c&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;--comments&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;comments&quot;</span><span class="p">,</span>
+    <span class="s2">"-c"</span><span class="p">,</span>
+    <span class="s2">"--comments"</span><span class="p">,</span>
+    <span class="s2">"comments"</span><span class="p">,</span>
     <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="nb">type</span><span class="o">=</span><span class="n">click</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-    <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Structured comment file (.cmt) with MIUVIG information.&quot;</span><span class="p">,</span>
+    <span class="n">help</span><span class="o">=</span><span class="s2">"Structured comment file (.cmt) with MIUVIG information."</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="k">def</span> <span class="nf">table2asn</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">output</span><span class="p">,</span> <span class="n">src_file</span><span class="p">,</span> <span class="n">features</span><span class="p">,</span> <span class="n">template</span><span class="p">,</span> <span class="n">comments</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;This command generates a .sqn file that you can send to gb-sub@ncbi.nlm.nih.gov&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">table2asn</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">output</span><span class="p">,</span> <span class="n">src_file</span><span class="p">,</span> <span class="n">features</span><span class="p">,</span> <span class="n">template</span><span class="p">,</span> <span class="n">comments</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""This command generates a .sqn file that you can send to gb-sub@ncbi.nlm.nih.gov"""</span>
 
     <span class="c1"># Process the comments file based on the src_file</span>
     <span class="n">process_comments</span><span class="p">(</span><span class="n">src_file</span><span class="p">,</span> <span class="n">comments</span><span class="p">)</span>
 
-    <span class="n">Cmd</span> <span class="o">=</span> <span class="s2">&quot;table2asn &quot;</span>
-    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;-i </span><span class="si">{</span><span class="nb">input</span><span class="si">}</span><span class="s2"> &quot;</span>
-    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;-o </span><span class="si">{</span><span class="n">output</span><span class="si">}</span><span class="s2">.sqn &quot;</span>
-    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;-t </span><span class="si">{</span><span class="n">template</span><span class="si">}</span><span class="s2"> &quot;</span>
-    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;-f </span><span class="si">{</span><span class="n">features</span><span class="si">}</span><span class="s2"> &quot;</span>
-    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;-src-file </span><span class="si">{</span><span class="n">src_file</span><span class="si">}</span><span class="s2"> &quot;</span>
-    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;-w </span><span class="si">{</span><span class="n">comments</span><span class="si">}</span><span class="s2"> &quot;</span>
-    <span class="n">Cmd</span> <span class="o">+=</span> <span class="s2">&quot;-V vb &quot;</span>  <span class="c1"># Check for errors</span>
-    <span class="n">Cmd</span> <span class="o">+=</span> <span class="s2">&quot;-a s&quot;</span>  <span class="c1"># allow multifasta file</span>
+    <span class="n">Cmd</span> <span class="o">=</span> <span class="s2">"table2asn "</span>
+    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"-i </span><span class="si">{</span><span class="nb">input</span><span class="si">}</span><span class="s2"> "</span>
+    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"-o </span><span class="si">{</span><span class="n">output</span><span class="si">}</span><span class="s2">.sqn "</span>
+    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"-t </span><span class="si">{</span><span class="n">template</span><span class="si">}</span><span class="s2"> "</span>
+    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"-f </span><span class="si">{</span><span class="n">features</span><span class="si">}</span><span class="s2"> "</span>
+    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"-src-file </span><span class="si">{</span><span class="n">src_file</span><span class="si">}</span><span class="s2"> "</span>
+    <span class="n">Cmd</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"-w </span><span class="si">{</span><span class="n">comments</span><span class="si">}</span><span class="s2"> "</span>
+    <span class="n">Cmd</span> <span class="o">+=</span> <span class="s2">"-V vb "</span>  <span class="c1"># Check for errors</span>
+    <span class="n">Cmd</span> <span class="o">+=</span> <span class="s2">"-a s"</span>  <span class="c1"># allow multifasta file</span>
 
     <span class="n">utils</span><span class="o">.</span><span class="n">Exec</span><span class="p">(</span><span class="n">Cmd</span><span class="p">,</span> <span class="n">raise_on_error</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="n">tag</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="n">error_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output</span><span class="si">}</span><span class="s2">.val&quot;</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">error_file</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">error_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output</span><span class="si">}</span><span class="s2">.val"</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">error_file</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">():</span>
-            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;Warning&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;Info&quot;</span><span class="p">):</span>
-                <span class="c1"># click.echo(f&quot;{line}&quot;)</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Warning"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Info"</span><span class="p">):</span>
+                <span class="c1"># click.echo(f"{line}")</span>
                 <span class="k">continue</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;UNEXPECTED ERROR -- </span><span class="si">{</span><span class="n">line</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">click</span><span class="o">.</span><span class="n">echo</span><span class="p">(</span><span class="sa">f</span><span class="s2">"UNEXPECTED ERROR -- </span><span class="si">{</span><span class="n">line</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                 <span class="n">tag</span> <span class="o">=</span> <span class="mi">1</span>
 
     <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;No major errors reported for Genbank submission&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"No major errors reported for Genbank submission"</span><span class="p">)</span>
 </pre></div>
         </article>
       </div>
@@ -523,12 +524,12 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=ac95100c"></script>
-    <script src="../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+</div><script src="../../_static/documentation_options.js?v=95e61db4"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     </body>
 </html>
